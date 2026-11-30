@@ -561,6 +561,8 @@ export const fr = {
     "usageNoTools": "Aucun appel d'outil dans ce tour",
     "usageCompaction": "Compacté {{times}}× · résumé",
     "compactionRow": "Contexte compacté · #{{times}}",
+    "compactionCollapse": "Réduire",
+    "compactionViewSummary": "Voir le résumé",
     "compactionRowSummary": "résumé ≈{{tokens}} jetons",
     "compactionRowNoSummary": "aucun résumé généré",
     "compactionRowSummaryFailed": "échec de la génération du résumé · contexte récent conservé",
@@ -836,7 +838,6 @@ export const fr = {
     title: "À faire et tâches en arrière-plan",
     tabTodo: "À faire",
     tabTasks: "Tâches en arrière-plan",
-    newTasks: "{{count}} nouvelles tâches",
     runningCount: "{{count}} en cours",
     expand: "Développer {{label}}",
     collapse: "Réduire {{label}}",
@@ -3320,7 +3321,12 @@ sklm: {
       "continue": "Continuer",
       "dismiss": "Ignorer"
     }
-  }
+  },
+  rendererCrash: {
+    title: "PI-Desktop n'a pas pu démarrer",
+    body: "L'interface plantait de façon répétée au démarrage : les tentatives automatiques ont été arrêtées. Le dossier des journaux contient les détails ; si le problème persiste, partagez-les avec nous.",
+    openLogs: "Ouvrir le dossier des journaux",
+  },
 } satisfies EnglishCatalog;
 
 export default fr;

@@ -563,6 +563,8 @@ export const ptBR = {
     usageNoTools: "Nenhuma chamada de ferramenta nesta rodada",
     usageCompaction: "Compactado {{times}}× · resumo",
     compactionRow: "Contexto compactado · #{{times}}",
+    compactionCollapse: "Recolher",
+    compactionViewSummary: "Ver resumo",
     compactionRowSummary: "resumo ≈{{tokens}} tokens",
     compactionRowNoSummary: "Nenhum resumo gerado",
     compactionRowSummaryFailed: "Falha ao gerar o resumo · contexto recente mantido",
@@ -835,7 +837,6 @@ export const ptBR = {
     title: "Pendências e tarefas em segundo plano",
     tabTodo: "Pendências",
     tabTasks: "Tarefas em segundo plano",
-    newTasks: "{{count}} tarefas novas",
     runningCount: "{{count}} em execução",
     expand: "Expandir {{label}}",
     collapse: "Recolher {{label}}",
@@ -3290,7 +3291,12 @@ export const ptBR = {
       continue: "Continuar",
       dismiss: "Dispensar"
     }
-  }
+  },
+  rendererCrash: {
+    title: "O PI-Desktop não pôde ser iniciado",
+    body: "A interface continuava falhando na inicialização, então as tentativas automáticas foram interrompidas. A pasta de registros tem os detalhes; se o problema persistir, compartilhe os registros conosco.",
+    openLogs: "Abrir pasta de registros",
+  },
 } satisfies EnglishCatalog;
 
 export default ptBR;

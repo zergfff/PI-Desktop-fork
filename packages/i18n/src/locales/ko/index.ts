@@ -573,6 +573,8 @@ export const ko = {
     usageNoTools: "이번 턴에 도구 호출 없음",
     usageCompaction: "{{times}}회 압축됨 · 요약",
     compactionRow: "컨텍스트 압축됨 · #{{times}}",
+    compactionCollapse: "접기",
+    compactionViewSummary: "요약 보기",
     compactionRowSummary: "요약 약 {{tokens}}토큰",
     compactionRowNoSummary: "생성된 요약 없음",
     compactionRowSummaryFailed: "요약 생성 실패 · 최근 컨텍스트 유지됨",
@@ -845,7 +847,6 @@ export const ko = {
     title: "할 일 및 백그라운드 작업",
     tabTodo: "할 일",
     tabTasks: "백그라운드 작업",
-    newTasks: "새 작업 {{count}}개",
     runningCount: "{{count}}개 실행 중",
     expand: "{{label}} 펼치기",
     collapse: "{{label}} 접기",
@@ -3362,6 +3363,11 @@ importConfirm: "가져온 확장은 에이전트 프로세스 안에서 에이�
       continue: "계속",
       dismiss: "닫기",
     },
+  },
+  rendererCrash: {
+    title: "PI-Desktop를 시작할 수 없습니다",
+    body: "인터페이스가 시작 시 반복해서 충돌하여 자동 재시도를 중지했습니다. 자세한 내용은 로그 폴더에 있습니다. 문제가 계속되면 로그를 공유해 주세요.",
+    openLogs: "로그 폴더 열기",
   },
 } satisfies EnglishCatalog;
 

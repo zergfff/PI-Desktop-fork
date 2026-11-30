@@ -573,6 +573,8 @@ export const tr = {
     usageNoTools: "Bu turda araç çağrısı yok",
     usageCompaction: "{{times}}× sıkıştırıldı · özet",
     compactionRow: "Bağlam sıkıştırıldı · #{{times}}",
+    compactionCollapse: "Daralt",
+    compactionViewSummary: "Özeti görüntüle",
     compactionRowSummary: "özet ≈{{tokens}} token",
     compactionRowNoSummary: "özet oluşturulmadı",
     compactionRowSummaryFailed: "özet oluşturulamadı · son bağlam korundu",
@@ -845,7 +847,6 @@ export const tr = {
     title: "Yapılacaklar ve arka plan görevleri",
     tabTodo: "Yapılacaklar",
     tabTasks: "Arka plan görevleri",
-    newTasks: "{{count}} yeni görev",
     runningCount: "{{count}} çalışıyor",
     expand: "{{label}} genişlet",
     collapse: "{{label}} daralt",
@@ -3355,6 +3356,11 @@ importConfirm: "İçe aktarılan uzantılar ajan sürecinde, ajanın kendi araç
       continue: "Devam et",
       dismiss: "Kapat",
     },
+  },
+  rendererCrash: {
+    title: "PI-Desktop başlatılamadı",
+    body: "Arayüz işlemi başlangıçta sürekli çöktüğü için otomatik yeniden denemeler durduruldu. Ayrıntılar günlük klasöründe; sorun sürerse lütfen günlükleri bizimle paylaşın.",
+    openLogs: "Günlük klasörünü aç",
   },
 } satisfies EnglishCatalog;
 

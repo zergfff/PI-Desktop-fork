@@ -561,6 +561,8 @@ export const es = {
     "usageNoTools": "Ninguna herramienta llama en este turno",
     "usageCompaction": "Compactado {{times}}× · resumen",
     "compactionRow": "Contexto compactado · #{{times}}",
+    "compactionCollapse": "Contraer",
+    "compactionViewSummary": "Ver resumen",
     "compactionRowSummary": "resumen ≈{{tokens}} tokens",
     "compactionRowNoSummary": "no se generó ningún resumen",
     "compactionRowSummaryFailed": "falló la generación del resumen · se conservó el contexto reciente",
@@ -836,7 +838,6 @@ export const es = {
     title: "Pendientes y tareas en segundo plano",
     tabTodo: "Pendientes",
     tabTasks: "Tareas en segundo plano",
-    newTasks: "{{count}} tareas nuevas",
     runningCount: "{{count}} en ejecución",
     expand: "Expandir {{label}}",
     collapse: "Contraer {{label}}",
@@ -3320,7 +3321,12 @@ sklm: {
       "continue": "Continuar",
       "dismiss": "Descartar"
     }
-  }
+  },
+  rendererCrash: {
+    title: "PI-Desktop no pudo iniciarse",
+    body: "La interfaz fallaba repetidamente al iniciarse, así que se detuvieron los reintentos automáticos. La carpeta de registros contiene los detalles; si el problema continúa, compártenos los registros.",
+    openLogs: "Abrir carpeta de registros",
+  },
 } satisfies EnglishCatalog;
 
 export default es;

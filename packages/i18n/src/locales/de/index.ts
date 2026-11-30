@@ -561,6 +561,8 @@ export const de = {
     "usageNoTools": "Keine Tool-Aufrufe in dieser Runde",
     "usageCompaction": "Verdichtet {{times}}× · Zusammenfassung",
     "compactionRow": "Kontext komprimiert · #{{times}}",
+    "compactionCollapse": "Einklappen",
+    "compactionViewSummary": "Zusammenfassung anzeigen",
     "compactionRowSummary": "Zusammenfassung ≈{{tokens}} Token",
     "compactionRowNoSummary": "keine Zusammenfassung generiert",
     "compactionRowSummaryFailed": "Zusammenfassung fehlgeschlagen · aktueller Kontext beibehalten",
@@ -836,7 +838,6 @@ export const de = {
     title: "Aufgaben",
     tabTodo: "To-do",
     tabTasks: "Hintergrundaufgaben",
-    newTasks: "{{count}} neue Aufgaben",
     runningCount: "{{count}} laufen",
     expand: "{{label}} ausklappen",
     collapse: "{{label}} einklappen",
@@ -3322,7 +3323,12 @@ sklm: {
       "continue": "Weiter",
       "dismiss": "Verwerfen"
     }
-  }
+  },
+  rendererCrash: {
+    title: "PI-Desktop konnte nicht starten",
+    body: "Die Oberfläche stürzte beim Start wiederholt ab, daher wurden die automatischen Versuche gestoppt. Der Protokollordner enthält Details; falls das Problem bestehen bleibt, teile uns die Protokolle bitte mit.",
+    openLogs: "Protokollordner öffnen",
+  },
 } satisfies EnglishCatalog;
 
 export default de;
