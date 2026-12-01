@@ -71,13 +71,19 @@ devtools on the main window.
 | `session/*`, `settings/*`, `projects.list`, `workspace.get`, `providers.list(Models)`, `plugins.list`, `plans.pending`, `notification.list`, `search.sessions` | host-core JSON-RPC passthrough |
 | `hostStatus`, `session/event/changed`, `plans/event/changed`, `notification/event/changed`, `todos/event/changed` | host push → `pi-event` (`EVENT_ROUTES`) |
 
-Everything else still lives in the Electron main process and answers
-`PI_IPC_UNIMPLEMENTED: <channel>` — visible in the UI and countable in the log,
-never a silent `undefined`. At boot that is currently 11 channels:
+Everything else still lives in the Electron main process and answers with
+`code: "UNSUPPORTED"` and the message `PI_IPC_UNIMPLEMENTED: <channel> is still
+served by the Electron main process` — visible in the UI and countable in the
+log, never a silent `undefined`. At boot that is currently 11 channels:
 `composer/commands`, `modes/catalog`, `plugin/views`, `plugin/themes`,
 `plugin/session/active`, `sidebar/preferences/get`, `tray/setSessionPreferences`,
 `voice/live/status`, `computer/grant/describe`, `window/lifecycleDialog/ready`,
 `notification/setViewingSession`.
+
+Errors keep the renderer's `AppError` contract (`packages/shared/src/errors.ts`):
+host failures carry host-core's own token (`NOT_FOUND`, `PROTOCOL_MISMATCH`,
+`HOST_OVERLOADED`), timeouts report `TIMEOUT` with `retriable: true`, and a dead
+sidecar reports `HOST_UNAVAILABLE`.
 
 ## Known gaps in this shell
 

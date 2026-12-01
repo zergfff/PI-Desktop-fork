@@ -168,16 +168,35 @@
   // (lib/api.ts:369). Resolving raw values here would make every call look
   // like `result.ok === undefined` and would surface as
   // "Cannot read properties of undefined".
+  //
+  // Errors arrive as the shell's serialized `AppError` ({code, message,
+  // details, retriable}), so the renderer can still branch on
+  // PROTOCOL_MISMATCH / HOST_OVERLOADED / TIMEOUT the way it does under
+  // Electron; only a non-object rejection falls back to a generic code.
   function toFailure(error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      typeof error.code === "string" &&
+      typeof error.message === "string"
+    ) {
+      return {
+        ok: false,
+        error: {
+          code: error.code,
+          message: error.message,
+          details: error.details,
+          retriable: error.retriable === true,
+        },
+      };
+    }
     const text =
       typeof error === "string"
         ? error
         : error && typeof error === "object" && "message" in error
           ? String(error.message)
           : String(error);
-    const marker = "PI_IPC_UNIMPLEMENTED:";
-    const code = text.startsWith(marker) ? "PI_IPC_UNIMPLEMENTED" : "INTERNAL";
-    return { ok: false, error: { code, message: text, details: undefined } };
+    return { ok: false, error: { code: "INTERNAL", message: text } };
   }
 
   const api = {

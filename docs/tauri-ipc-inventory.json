@@ -1,0 +1,4058 @@
+{
+ "generatedFrom": "f783cf3",
+ "counts": {
+  "total": 404,
+  "byKind": {
+   "invoke": 354,
+   "event": 50
+  },
+  "byLayer": {
+   "host-rpc": 141,
+   "node-js": 169,
+   "electron-native": 91,
+   "unregistered": 3
+  }
+ },
+ "channels": [
+  {
+   "name": "pi-desktop/storage/get",
+   "const": "storageGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/storage/ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "storage roots, cache size, pending job, backups"
+  },
+  {
+   "name": "pi-desktop/storage/choose",
+   "const": "storageChoose",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/storage/ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog.showOpenDialog directory picker"
+  },
+  {
+   "name": "pi-desktop/storage/migrate",
+   "const": "storageMigrate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/storage/ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "validate target and schedule storage migration + restart"
+  },
+  {
+   "name": "pi-desktop/storage/clearCache",
+   "const": "storageClearCache",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/storage/ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "schedule cache purge job then app restart"
+  },
+  {
+   "name": "pi-desktop/storage/removeBackup",
+   "const": "storageRemoveBackup",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/storage/ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "schedule backup removal job then app restart"
+  },
+  {
+   "name": "pi-desktop/app/getVersion",
+   "const": "appGetVersion",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": "app.getVersion",
+   "layer": "host-rpc",
+   "notes": "host app.getVersion merged with app/protocol constants"
+  },
+  {
+   "name": "pi-desktop/app/openFeedback",
+   "const": "appOpenFeedback",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "build bug-report URL and open it with shell.openExternal"
+  },
+  {
+   "name": "pi-desktop/app/health",
+   "const": "appHealth",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": "app.health",
+   "layer": "host-rpc",
+   "notes": "host app.health"
+  },
+  {
+   "name": "pi-desktop/app/getOnboarding",
+   "const": "appGetOnboarding",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": "app.getOnboarding",
+   "layer": "host-rpc",
+   "notes": "host app.getOnboarding"
+  },
+  {
+   "name": "pi-desktop/app/dismissOnboarding",
+   "const": "appDismissOnboarding",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": "settings.set",
+   "layer": "host-rpc",
+   "notes": "host settings.get then settings.set onboardingDismissed"
+  },
+  {
+   "name": "pi-desktop/app/quit",
+   "const": "appQuit",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "ordered app shutdown via Electron app.quit"
+  },
+  {
+   "name": "pi-desktop/app/systemFonts",
+   "const": "systemFontsList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "enumerate installed font families, 60s cache"
+  },
+  {
+   "name": "pi-desktop/updates/getState",
+   "const": "updatesGetState",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "electron-updater state"
+  },
+  {
+   "name": "pi-desktop/updates/check",
+   "const": "updatesCheck",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "electron-updater manual check"
+  },
+  {
+   "name": "pi-desktop/updates/download",
+   "const": "updatesDownload",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "electron-updater download"
+  },
+  {
+   "name": "pi-desktop/updates/install",
+   "const": "updatesInstall",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "electron-updater quitAndInstall"
+  },
+  {
+   "name": "pi-desktop/updates/openReleases",
+   "const": "updatesOpenReleases",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "open releases page via updater/shell"
+  },
+  {
+   "name": "pi-desktop/updates/dismiss",
+   "const": "updatesDismiss",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "persist dismissed update version"
+  },
+  {
+   "name": "pi-desktop/notification/list",
+   "const": "notificationList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/notification-ipc.ts",
+   "method": "notification.list",
+   "layer": "host-rpc",
+   "notes": "host notification.list"
+  },
+  {
+   "name": "pi-desktop/notification/markRead",
+   "const": "notificationMarkRead",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/notification-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host notification.markRead plus dismiss native Notification"
+  },
+  {
+   "name": "pi-desktop/notification/markAllRead",
+   "const": "notificationMarkAllRead",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/notification-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host notification.markAllRead plus dismiss all native notifications"
+  },
+  {
+   "name": "pi-desktop/notification/clear",
+   "const": "notificationClear",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/notification-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host notification.clear plus dismiss native notifications"
+  },
+  {
+   "name": "pi-desktop/notification/showNative",
+   "const": "notificationShowNative",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/notification-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "show OS notification via Electron Notification, focus on click"
+  },
+  {
+   "name": "pi-desktop/notification/setViewingSession",
+   "const": "notificationSetViewingSession",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/notification-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "track which session the user is viewing"
+  },
+  {
+   "name": "pi-desktop/agent/prompt",
+   "const": "agentPrompt",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "dispatches turn to agent-runtime sidecar; host session/turn bookkeeping, attachments, plan dispatch"
+  },
+  {
+   "name": "pi-desktop/agent/steer",
+   "const": "agentSteer",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "steering input to sidecar agent.steer after host agent.steeringContext"
+  },
+  {
+   "name": "pi-desktop/speech/transcribe",
+   "const": "speechTranscribe",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/speech-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "transcribe audio file with native speech library"
+  },
+  {
+   "name": "pi-desktop/speech/synthesize",
+   "const": "speechSynthesize",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/speech-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "synthesize speech to a wav file"
+  },
+  {
+   "name": "pi-desktop/speech/getStatus",
+   "const": "speechGetStatus",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/speech-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "local speech engine status"
+  },
+  {
+   "name": "pi-desktop/voice/start",
+   "const": "voiceStart",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service start (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/stop",
+   "const": "voiceStop",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service stop (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/cancel",
+   "const": "voiceCancel",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service cancel (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/getState",
+   "const": "voiceGetState",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service getState (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/getDevices",
+   "const": "voiceGetDevices",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service getDevices (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/getModels",
+   "const": "voiceGetModels",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service getModels (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/downloadModel",
+   "const": "voiceDownloadModel",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service downloadModel (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/deleteModel",
+   "const": "voiceDeleteModel",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service deleteModel (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/updateSettings",
+   "const": "voiceUpdateSettings",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "voice service updateSettings (native audio recorder, model files)"
+  },
+  {
+   "name": "pi-desktop/voice/checkPermission",
+   "const": "voiceCheckPermission",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "systemPreferences microphone permission check"
+  },
+  {
+   "name": "pi-desktop/voice/requestPermission",
+   "const": "voiceRequestPermission",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/voice-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "systemPreferences.askForMediaAccess"
+  },
+  {
+   "name": "pi-desktop/voice/live/status",
+   "const": "liveVoiceStatus",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "LiveCallService call status for owner window"
+  },
+  {
+   "name": "pi-desktop/voice/live/prepare",
+   "const": "liveVoicePrepare",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "prepare realtime call (provider, audio)"
+  },
+  {
+   "name": "pi-desktop/voice/live/connect",
+   "const": "liveVoiceConnect",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "open realtime voice WebSocket via LiveCallService"
+  },
+  {
+   "name": "pi-desktop/voice/live/setMuted",
+   "const": "liveVoiceSetMuted",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "toggle call mute in LiveCallService"
+  },
+  {
+   "name": "pi-desktop/voice/live/reportMedia",
+   "const": "liveVoiceReportMedia",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "renderer reports captured media state to call service"
+  },
+  {
+   "name": "pi-desktop/voice/live/reportPlayback",
+   "const": "liveVoiceReportPlayback",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "renderer reports playback state"
+  },
+  {
+   "name": "pi-desktop/voice/live/reportDelegation",
+   "const": "liveVoiceReportDelegation",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "renderer reports delegation state"
+  },
+  {
+   "name": "pi-desktop/voice/live/reportControlApplied",
+   "const": "liveVoiceReportControlApplied",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "renderer acks a control command"
+  },
+  {
+   "name": "pi-desktop/voice/live/end",
+   "const": "liveVoiceEnd",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "end call through LiveCallService"
+  },
+  {
+   "name": "pi-desktop/voice/live/heartbeat",
+   "const": "liveVoiceHeartbeat",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "call heartbeat"
+  },
+  {
+   "name": "pi-desktop/voice/live/work/resolveSelection",
+   "const": "liveVoiceResolveWorkSelection",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "resolve selected work context for live voice"
+  },
+  {
+   "name": "pi-desktop/voice/live/work/stopOperation",
+   "const": "liveVoiceStopWorkOperation",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "stop a live-voice work operation"
+  },
+  {
+   "name": "pi-desktop/voice/live/work/cancelQueuedOperation",
+   "const": "liveVoiceCancelQueuedOperation",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "cancel queued live-voice work operation"
+  },
+  {
+   "name": "pi-desktop/voice/live/widget/action",
+   "const": "liveVoiceWidgetAction",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "widget window action forwarded to owner"
+  },
+  {
+   "name": "pi-desktop/voice/live/widget/ownerState",
+   "const": "liveVoiceWidgetOwnerState",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "owner state pushed to widget window"
+  },
+  {
+   "name": "pi-desktop/voice/live/widget/visibility",
+   "const": "liveVoiceWidgetVisibility",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/live-voice-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "show/hide Live Voice widget BrowserWindow"
+  },
+  {
+   "name": "pi-desktop/computer/capabilities",
+   "const": "computerCapabilities",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/computer-ipc.ts",
+   "method": "computer.capabilities",
+   "layer": "host-rpc",
+   "notes": "host computer.capabilities plus macOS accessibility state"
+  },
+  {
+   "name": "pi-desktop/computer/permission/request",
+   "const": "computerRequestPermission",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/computer-ipc.ts",
+   "method": "computer.requestPermission",
+   "layer": "host-rpc",
+   "notes": "host computer.requestPermission after capability check"
+  },
+  {
+   "name": "pi-desktop/computer/grant/revoke",
+   "const": "computerGrantRevoke",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/computer-ipc.ts",
+   "method": "computer.grantRevoke",
+   "layer": "host-rpc",
+   "notes": "host computer.grantRevoke"
+  },
+  {
+   "name": "pi-desktop/computer/grant/describe",
+   "const": "computerGrantDescribe",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/computer-ipc.ts",
+   "method": "computer.grantDescribe",
+   "layer": "host-rpc",
+   "notes": "host computer.grantDescribe"
+  },
+  {
+   "name": "pi-desktop/agent/compact",
+   "const": "agentCompact",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host session.get/settings.get then sidecar agent.compact"
+  },
+  {
+   "name": "pi-desktop/agent/abort",
+   "const": "agentAbort",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "aborts turn via sidecar agent.abort, host permissions/plans cleanup"
+  },
+  {
+   "name": "pi-desktop/agent/stop-subagents",
+   "const": "agentStopSubagents",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "forwards to sidecar agent.stopSubagents"
+  },
+  {
+   "name": "pi-desktop/agent/stop",
+   "const": "agentStop",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "graceful stop via sidecar agent.stop"
+  },
+  {
+   "name": "pi-desktop/agent/queue/push",
+   "const": "agentQueuePush",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "AgentHostBridge in-memory prompt queue push"
+  },
+  {
+   "name": "pi-desktop/agent/queue/list",
+   "const": "agentQueueList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "in-memory queued turns for a session"
+  },
+  {
+   "name": "pi-desktop/agent/queue/remove",
+   "const": "agentQueueRemove",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "remove queued turn from in-memory queue"
+  },
+  {
+   "name": "pi-desktop/agent/queue/prioritize",
+   "const": "agentQueuePrioritize",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "move queued turn to front"
+  },
+  {
+   "name": "pi-desktop/agent/queue/reorder",
+   "const": "agentQueueReorder",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "reorder queued turn up/down"
+  },
+  {
+   "name": "pi-desktop/agent/getStatus",
+   "const": "agentGetStatus",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "sidecar agent.getStatus"
+  },
+  {
+   "name": "pi-desktop/agent/instructions/get",
+   "const": "agentInstructionsGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read global/project AGENTS.md instruction files"
+  },
+  {
+   "name": "pi-desktop/agent/instructions/save",
+   "const": "agentInstructionsSave",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "write global/project instruction file"
+  },
+  {
+   "name": "pi-desktop/session/list",
+   "const": "sessionList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.list",
+   "layer": "host-rpc",
+   "notes": "host session.list plus project paths and provider defaults"
+  },
+  {
+   "name": "pi-desktop/session/create",
+   "const": "sessionCreate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.create",
+   "layer": "host-rpc",
+   "notes": "host session.create"
+  },
+  {
+   "name": "pi-desktop/session/fork",
+   "const": "sessionFork",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.fork",
+   "layer": "host-rpc",
+   "notes": "host session.fork (native-pi sessions fork via sidecar)"
+  },
+  {
+   "name": "pi-desktop/session/moveProject",
+   "const": "sessionMoveProject",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.moveProject",
+   "layer": "host-rpc",
+   "notes": "host session.moveProject plus cwd bookkeeping"
+  },
+  {
+   "name": "pi-desktop/session/search",
+   "const": "sessionSearch",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "search local host sessions plus external agent sources"
+  },
+  {
+   "name": "pi-desktop/session/searchContext",
+   "const": "sessionSearchContext",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "search.context",
+   "layer": "host-rpc",
+   "notes": "host search.context"
+  },
+  {
+   "name": "pi-desktop/session/get",
+   "const": "sessionGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.get",
+   "layer": "host-rpc",
+   "notes": "host session.get (native-pi sessions read via sidecar)"
+  },
+  {
+   "name": "pi-desktop/session/collaboration",
+   "const": "sessionCollaboration",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read collaboration state from host and sidecar"
+  },
+  {
+   "name": "pi-desktop/session/usageCost",
+   "const": "sessionUsageCost",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.usageCost",
+   "layer": "host-rpc",
+   "notes": "host session.usageCost"
+  },
+  {
+   "name": "pi-desktop/session/open",
+   "const": "sessionOpen",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.get",
+   "layer": "host-rpc",
+   "notes": "validate and host session.get a durable session"
+  },
+  {
+   "name": "pi-desktop/session/delete",
+   "const": "sessionDelete",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.delete",
+   "layer": "host-rpc",
+   "notes": "host session.delete plus sidecar/outbox cleanup"
+  },
+  {
+   "name": "pi-desktop/worktree/probe",
+   "const": "worktreeProbe",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.probe",
+   "layer": "host-rpc",
+   "notes": "host worktree.probe"
+  },
+  {
+   "name": "pi-desktop/worktree/preview",
+   "const": "worktreePreview",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.preview",
+   "layer": "host-rpc",
+   "notes": "host worktree.preview"
+  },
+  {
+   "name": "pi-desktop/worktree/merge",
+   "const": "worktreeMerge",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.merge",
+   "layer": "host-rpc",
+   "notes": "host worktree.merge"
+  },
+  {
+   "name": "pi-desktop/worktree/pendingWork",
+   "const": "worktreePendingWork",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.pendingWork",
+   "layer": "host-rpc",
+   "notes": "host worktree.pendingWork"
+  },
+  {
+   "name": "pi-desktop/worktree/behind",
+   "const": "worktreeBehind",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.behind",
+   "layer": "host-rpc",
+   "notes": "host worktree.behind"
+  },
+  {
+   "name": "pi-desktop/worktree/sync",
+   "const": "worktreeSync",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.sync",
+   "layer": "host-rpc",
+   "notes": "host worktree.sync"
+  },
+  {
+   "name": "pi-desktop/worktree/behindAll",
+   "const": "worktreeBehindAll",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.behindAll",
+   "layer": "host-rpc",
+   "notes": "host worktree.behindAll"
+  },
+  {
+   "name": "pi-desktop/worktree/setupLog",
+   "const": "worktreeSetupLog",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.setupLog",
+   "layer": "host-rpc",
+   "notes": "host worktree.setupLog"
+  },
+  {
+   "name": "pi-desktop/worktree/reveal",
+   "const": "worktreeReveal",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host worktree.location then shell.openPath"
+  },
+  {
+   "name": "pi-desktop/worktree/setupCommand/get",
+   "const": "worktreeSetupCommandGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.setupCommand.get",
+   "layer": "host-rpc",
+   "notes": "host worktree.setupCommand.get"
+  },
+  {
+   "name": "pi-desktop/worktree/setupCommand/set",
+   "const": "worktreeSetupCommandSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/worktree-ipc.ts",
+   "method": "worktree.setupCommand.set",
+   "layer": "host-rpc",
+   "notes": "host worktree.setupCommand.set"
+  },
+  {
+   "name": "pi-desktop/session/rename",
+   "const": "sessionRename",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.rename",
+   "layer": "host-rpc",
+   "notes": "host session.rename"
+  },
+  {
+   "name": "pi-desktop/session/deriveTitle",
+   "const": "sessionDeriveTitle",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.deriveTitle",
+   "layer": "host-rpc",
+   "notes": "host session.deriveTitle"
+  },
+  {
+   "name": "pi-desktop/session/configure",
+   "const": "sessionConfigure",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.configure",
+   "layer": "host-rpc",
+   "notes": "host session.configure (mode/provider/model)"
+  },
+  {
+   "name": "pi-desktop/session/importScan",
+   "const": "sessionImportScan",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "scan external agent session files on disk for import"
+  },
+  {
+   "name": "pi-desktop/session/importRun",
+   "const": "sessionImportRun",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.import",
+   "layer": "host-rpc",
+   "notes": "host session.import per reviewed selection"
+  },
+  {
+   "name": "pi-desktop/modelConfig/importScan",
+   "const": "modelConfigImportScan",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "scan external model configs on disk"
+  },
+  {
+   "name": "pi-desktop/modelConfig/importRun",
+   "const": "modelConfigImportRun",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host settings.get/set to import provider drafts"
+  },
+  {
+   "name": "pi-desktop/session/deleteMessage",
+   "const": "sessionDeleteMessage",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.deleteMessage",
+   "layer": "host-rpc",
+   "notes": "guarded host session.deleteMessage"
+  },
+  {
+   "name": "pi-desktop/session/retractPendingPrompt",
+   "const": "sessionRetractPendingPrompt",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.retractPendingPrompt",
+   "layer": "host-rpc",
+   "notes": "guarded host session.retractPendingPrompt"
+  },
+  {
+   "name": "pi-desktop/session/replaceMessages",
+   "const": "sessionReplaceMessages",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.replaceMessages",
+   "layer": "host-rpc",
+   "notes": "guarded host session.replaceMessages"
+  },
+  {
+   "name": "pi-desktop/session/saveRevision",
+   "const": "sessionSaveRevision",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.saveRevision",
+   "layer": "host-rpc",
+   "notes": "host session.saveRevision"
+  },
+  {
+   "name": "pi-desktop/session/listRevisions",
+   "const": "sessionListRevisions",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.listRevisions",
+   "layer": "host-rpc",
+   "notes": "host session.listRevisions"
+  },
+  {
+   "name": "pi-desktop/session/activateRevision",
+   "const": "sessionActivateRevision",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.activateRevision",
+   "layer": "host-rpc",
+   "notes": "guarded host session.activateRevision"
+  },
+  {
+   "name": "pi-desktop/session/getScratchPath",
+   "const": "sessionGetScratchPath",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "session.getScratchPath",
+   "layer": "host-rpc",
+   "notes": "host session.getScratchPath"
+  },
+  {
+   "name": "pi-desktop/session/openScratchPath",
+   "const": "sessionOpenScratchPath",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host getScratchPath then shell.openPath"
+  },
+  {
+   "name": "pi-desktop/project/openFolder",
+   "const": "projectOpenFolder",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "validate known project then shell.openPath"
+  },
+  {
+   "name": "pi-desktop/browser/settings/get",
+   "const": "browserSettingsGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/register.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "adblock enabled flag and downloads dir"
+  },
+  {
+   "name": "pi-desktop/browser/settings/set",
+   "const": "browserSettingsSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/register.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "toggle adblock in browser settings"
+  },
+  {
+   "name": "pi-desktop/browser/downloads/openFolder",
+   "const": "browserDownloadsFolderOpen",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/register.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "shell.openPath downloads folder"
+  },
+  {
+   "name": "pi-desktop/browser/downloads/chooseFolder",
+   "const": "browserDownloadsFolderChoose",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/register.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog directory picker for downloads"
+  },
+  {
+   "name": "pi-desktop/browser/blocklist/open",
+   "const": "browserBlockListOpen",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/register.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "shell.openPath adblock rules file"
+  },
+  {
+   "name": "pi-desktop/settings/get",
+   "const": "settingsGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/settings-ipc.ts",
+   "method": "settings.get",
+   "layer": "host-rpc",
+   "notes": "host settings.get then normalize"
+  },
+  {
+   "name": "pi-desktop/settings/set",
+   "const": "settingsSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/settings-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "validate, host settings.set, sidecar.configure, apply menu/proxy/theme"
+  },
+  {
+   "name": "pi-desktop/sidebar/preferences/get",
+   "const": "sidebarPreferencesGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/sidebar-preferences-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read sidebar backup JSON"
+  },
+  {
+   "name": "pi-desktop/sidebar/preferences/set",
+   "const": "sidebarPreferencesSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/sidebar-preferences-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "write sidebar backup JSON"
+  },
+  {
+   "name": "pi-desktop/configSync/getState",
+   "const": "configSyncGetState",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.getState",
+   "layer": "host-rpc",
+   "notes": "host configSync.getState"
+  },
+  {
+   "name": "pi-desktop/backgroundTasks/list",
+   "const": "backgroundTasksList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/background-tasks-ipc.ts",
+   "method": "backgroundTasks.list",
+   "layer": "host-rpc",
+   "notes": "host backgroundTasks.list"
+  },
+  {
+   "name": "pi-desktop/backgroundTasks/output",
+   "const": "backgroundTasksOutput",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/background-tasks-ipc.ts",
+   "method": "backgroundTasks.output",
+   "layer": "host-rpc",
+   "notes": "host backgroundTasks.output by id"
+  },
+  {
+   "name": "pi-desktop/backgroundTasks/stop",
+   "const": "backgroundTasksStop",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/background-tasks-ipc.ts",
+   "method": "backgroundTasks.stop",
+   "layer": "host-rpc",
+   "notes": "host backgroundTasks.stop by id"
+  },
+  {
+   "name": "pi-desktop/backgroundTasks/cancelContinuation",
+   "const": "backgroundTasksCancelContinuation",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/background-tasks-ipc.ts",
+   "method": "backgroundContinuations.cancel",
+   "layer": "host-rpc",
+   "notes": "host backgroundContinuations.cancel"
+  },
+  {
+   "name": "pi-desktop/configSync/configure",
+   "const": "configSyncConfigure",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.configure",
+   "layer": "host-rpc",
+   "notes": "host configSync.configure"
+  },
+  {
+   "name": "pi-desktop/configSync/test",
+   "const": "configSyncTest",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.test",
+   "layer": "host-rpc",
+   "notes": "host configSync.test"
+  },
+  {
+   "name": "pi-desktop/configSync/syncNow",
+   "const": "configSyncSyncNow",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.syncNow",
+   "layer": "host-rpc",
+   "notes": "host configSync.syncNow"
+  },
+  {
+   "name": "pi-desktop/configSync/pause",
+   "const": "configSyncPause",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.pause",
+   "layer": "host-rpc",
+   "notes": "host configSync.pause"
+  },
+  {
+   "name": "pi-desktop/configSync/unlock",
+   "const": "configSyncUnlock",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.unlock",
+   "layer": "host-rpc",
+   "notes": "host configSync.unlock"
+  },
+  {
+   "name": "pi-desktop/configSync/approve",
+   "const": "configSyncApprove",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.approve",
+   "layer": "host-rpc",
+   "notes": "host configSync.approve"
+  },
+  {
+   "name": "pi-desktop/configSync/reject",
+   "const": "configSyncReject",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.reject",
+   "layer": "host-rpc",
+   "notes": "host configSync.reject"
+  },
+  {
+   "name": "pi-desktop/configSync/mapProject",
+   "const": "configSyncMapProject",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.mapProject",
+   "layer": "host-rpc",
+   "notes": "host configSync.mapProject"
+  },
+  {
+   "name": "pi-desktop/configSync/listHistory",
+   "const": "configSyncListHistory",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.listHistory",
+   "layer": "host-rpc",
+   "notes": "host configSync.listHistory"
+  },
+  {
+   "name": "pi-desktop/configSync/restore",
+   "const": "configSyncRestore",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.restore",
+   "layer": "host-rpc",
+   "notes": "host configSync.restore"
+  },
+  {
+   "name": "pi-desktop/configSync/changePassword",
+   "const": "configSyncChangePassword",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.changePassword",
+   "layer": "host-rpc",
+   "notes": "host configSync.changePassword"
+  },
+  {
+   "name": "pi-desktop/configSync/disconnect",
+   "const": "configSyncDisconnect",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.disconnect",
+   "layer": "host-rpc",
+   "notes": "host configSync.disconnect"
+  },
+  {
+   "name": "pi-desktop/network/testProxy",
+   "const": "networkProxyTest",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/settings-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "probe proxy settings over HTTPS"
+  },
+  {
+   "name": "pi-desktop/commandShell/list",
+   "const": "commandShellList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/settings-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "detect effective command shell"
+  },
+  {
+   "name": "pi-desktop/secrets/set",
+   "const": "secretsSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "secrets.set",
+   "layer": "host-rpc",
+   "notes": "host secrets.set"
+  },
+  {
+   "name": "pi-desktop/secrets/delete",
+   "const": "secretsDelete",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "secrets.delete",
+   "layer": "host-rpc",
+   "notes": "host secrets.delete"
+  },
+  {
+   "name": "pi-desktop/secrets/has",
+   "const": "secretsHas",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "secrets.has",
+   "layer": "host-rpc",
+   "notes": "host secrets.has"
+  },
+  {
+   "name": "pi-desktop/project/open",
+   "const": "projectOpen",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog folder picker then host workspace.set"
+  },
+  {
+   "name": "pi-desktop/project/pickFolders",
+   "const": "projectPickFolders",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog multi-folder picker"
+  },
+  {
+   "name": "pi-desktop/project/memory/get",
+   "const": "projectMemoryGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.memory.get",
+   "layer": "host-rpc",
+   "notes": "host project.memory.get"
+  },
+  {
+   "name": "pi-desktop/project/memory/save",
+   "const": "projectMemorySave",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.memory.set",
+   "layer": "host-rpc",
+   "notes": "host project.memory.set"
+  },
+  {
+   "name": "pi-desktop/project-group/list",
+   "const": "projectGroupList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.groups.list",
+   "layer": "host-rpc",
+   "notes": "host project.groups.list"
+  },
+  {
+   "name": "pi-desktop/project-group/createRemote",
+   "const": "projectGroupCreateRemote",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.createRemote",
+   "layer": "host-rpc",
+   "notes": "host project.group.createRemote"
+  },
+  {
+   "name": "pi-desktop/project-group/create",
+   "const": "projectGroupCreate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.create",
+   "layer": "host-rpc",
+   "notes": "host project.group.create"
+  },
+  {
+   "name": "pi-desktop/project-group/rename",
+   "const": "projectGroupRename",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.rename",
+   "layer": "host-rpc",
+   "notes": "host project.group.rename"
+  },
+  {
+   "name": "pi-desktop/project-group/update",
+   "const": "projectGroupUpdate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.update",
+   "layer": "host-rpc",
+   "notes": "host project.group.update"
+  },
+  {
+   "name": "pi-desktop/project-group/memory/get",
+   "const": "projectGroupMemoryGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.memory.get",
+   "layer": "host-rpc",
+   "notes": "host project.group.memory.get"
+  },
+  {
+   "name": "pi-desktop/project-group/memory/save",
+   "const": "projectGroupMemorySave",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.memory.set",
+   "layer": "host-rpc",
+   "notes": "host project.group.memory.set"
+  },
+  {
+   "name": "pi-desktop/project-group/instructions/get",
+   "const": "projectGroupInstructionsGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.instructions.get",
+   "layer": "host-rpc",
+   "notes": "host project.group.instructions.get"
+  },
+  {
+   "name": "pi-desktop/project-group/instructions/save",
+   "const": "projectGroupInstructionsSave",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "project.group.instructions.set",
+   "layer": "host-rpc",
+   "notes": "host project.group.instructions.set"
+  },
+  {
+   "name": "pi-desktop/project/clone",
+   "const": "projectClone",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog picker then git clone of a repo URL"
+  },
+  {
+   "name": "pi-desktop/project/cloneCheckout",
+   "const": "projectCloneCheckout",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "git clone into a given parent path"
+  },
+  {
+   "name": "pi-desktop/project/get",
+   "const": "projectGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "workspace.get",
+   "layer": "host-rpc",
+   "notes": "host workspace.get (seeds default on first run)"
+  },
+  {
+   "name": "pi-desktop/project/list",
+   "const": "projectList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "projects.list",
+   "layer": "host-rpc",
+   "notes": "host projects.list"
+  },
+  {
+   "name": "pi-desktop/project/set",
+   "const": "projectSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "workspace.set",
+   "layer": "host-rpc",
+   "notes": "host workspace.set then track cwd"
+  },
+  {
+   "name": "pi-desktop/project/clear",
+   "const": "projectClear",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "workspace.clear",
+   "layer": "host-rpc",
+   "notes": "host workspace.clear"
+  },
+  {
+   "name": "pi-desktop/project/remove",
+   "const": "projectRemove",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "projects.remove",
+   "layer": "host-rpc",
+   "notes": "host projects.remove (and workspace.clear if current)"
+  },
+  {
+   "name": "pi-desktop/scheduled/list",
+   "const": "scheduledList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/scheduled-ipc.ts",
+   "method": "scheduled.list",
+   "layer": "host-rpc",
+   "notes": "host scheduled.list"
+  },
+  {
+   "name": "pi-desktop/scheduled/create",
+   "const": "scheduledCreate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/scheduled-ipc.ts",
+   "method": "scheduled.create",
+   "layer": "host-rpc",
+   "notes": "host scheduled.create"
+  },
+  {
+   "name": "pi-desktop/scheduled/update",
+   "const": "scheduledUpdate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/scheduled-ipc.ts",
+   "method": "scheduled.update",
+   "layer": "host-rpc",
+   "notes": "host scheduled.update"
+  },
+  {
+   "name": "pi-desktop/scheduled/delete",
+   "const": "scheduledDelete",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/scheduled-ipc.ts",
+   "method": "scheduled.delete",
+   "layer": "host-rpc",
+   "notes": "host scheduled.delete"
+  },
+  {
+   "name": "pi-desktop/scheduled/run",
+   "const": "scheduledRun",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/scheduled-ipc.ts",
+   "method": "scheduled.run",
+   "layer": "host-rpc",
+   "notes": "host scheduled.run plus run bookkeeping"
+  },
+  {
+   "name": "pi-desktop/scheduled/execute",
+   "const": "scheduledExecute",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/scheduled-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "execute scheduled task: host run then dispatch agent prompt"
+  },
+  {
+   "name": "pi-desktop/scheduled/listRuns",
+   "const": "scheduledListRuns",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/scheduled-ipc.ts",
+   "method": "scheduled.listRuns",
+   "layer": "host-rpc",
+   "notes": "host scheduled.listRuns"
+  },
+  {
+   "name": "pi-desktop/tool/resolvePermission",
+   "const": "toolResolvePermission",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": "permissions.resolve",
+   "layer": "host-rpc",
+   "notes": "permissions.resolve on host plus settle bridge waiter"
+  },
+  {
+   "name": "pi-desktop/todos/get",
+   "const": "todosGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/session-ipc.ts",
+   "method": "todos.get",
+   "layer": "host-rpc",
+   "notes": "host todos.get"
+  },
+  {
+   "name": "pi-desktop/agent/askTool/resolve",
+   "const": "askToolResolve",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "bridge ask resolution, else sidecar asktool.resolve"
+  },
+  {
+   "name": "pi-desktop/plans/pending",
+   "const": "plansPending",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": "plans.pending",
+   "layer": "host-rpc",
+   "notes": "host plans.pending"
+  },
+  {
+   "name": "pi-desktop/agent/pendingInteractive",
+   "const": "pendingInteractive",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "pending asks/permissions from AgentHostBridge"
+  },
+  {
+   "name": "pi-desktop/plans/resolve",
+   "const": "plansResolve",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-ipc.ts",
+   "method": "plans.resolve",
+   "layer": "host-rpc",
+   "notes": "host plans.resolve then dispatch approved plan"
+  },
+  {
+   "name": "pi-desktop/modes/catalog",
+   "const": "modesCatalog",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "mode catalog list from disk"
+  },
+  {
+   "name": "pi-desktop/modes/read",
+   "const": "modesRead",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read one mode definition"
+  },
+  {
+   "name": "pi-desktop/modes/validate",
+   "const": "modesValidate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "validate mode source"
+  },
+  {
+   "name": "pi-desktop/modes/write",
+   "const": "modesWrite",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "write mode definition to disk"
+  },
+  {
+   "name": "pi-desktop/modes/delete",
+   "const": "modesDelete",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "delete mode directory"
+  },
+  {
+   "name": "pi-desktop/modes/run/get",
+   "const": "modesRunGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "mode run state for a session"
+  },
+  {
+   "name": "pi-desktop/modes/run/control",
+   "const": "modesRunControl",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "control a running mode (pause/resume/cancel)"
+  },
+  {
+   "name": "pi-desktop/modes/run/update",
+   "const": "modesRunUpdate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "update mode run request"
+  },
+  {
+   "name": "pi-desktop/modes/run/resolve",
+   "const": "modesRunResolve",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "resolve mode run prompt"
+  },
+  {
+   "name": "pi-desktop/modes/bundle/read",
+   "const": "modesBundleRead",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read mode.yaml bundle documents"
+  },
+  {
+   "name": "pi-desktop/modes/bundle/write",
+   "const": "modesBundleWrite",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "write mode bundle documents atomically"
+  },
+  {
+   "name": "pi-desktop/modes/copy",
+   "const": "modesCopy",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "copy mode directory"
+  },
+  {
+   "name": "pi-desktop/modes/bundle/settings",
+   "const": "modesBundleSettings",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "save mode bundle settings"
+  },
+  {
+   "name": "pi-desktop/modes/skills",
+   "const": "modesSkills",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "list mode skills folder state"
+  },
+  {
+   "name": "pi-desktop/modes/skills/open",
+   "const": "modesSkillsOpen",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/modes-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "open mode skills folder via shell.openPath"
+  },
+  {
+   "name": "pi-desktop/remoteHost/list",
+   "const": "remoteHostList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-host-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "list paired remote pi-hosts (redacted tokens)"
+  },
+  {
+   "name": "pi-desktop/remoteHost/pair",
+   "const": "remoteHostPair",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-host-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "pair with remote host, store encrypted device token, connect"
+  },
+  {
+   "name": "pi-desktop/remoteHost/remove",
+   "const": "remoteHostRemove",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-host-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "close connection and drop paired host record"
+  },
+  {
+   "name": "pi-desktop/remoteHost/bootstrap",
+   "const": "remoteHostBootstrap",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-host-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "SSH bootstrap: upload script, install pi-host, forward port, pair"
+  },
+  {
+   "name": "pi-desktop/remoteHost/reconnect",
+   "const": "remoteHostReconnect",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "reconnect RACP-WS to a paired remote host"
+  },
+  {
+   "name": "pi-desktop/remoteHost/projects",
+   "const": "remoteHostProjects",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "list projects on remote host over RACP-WS"
+  },
+  {
+   "name": "pi-desktop/remoteHost/browseProjects",
+   "const": "remoteHostBrowseProjects",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "browse remote host directories over RACP-WS"
+  },
+  {
+   "name": "pi-desktop/remoteHost/registerProject",
+   "const": "remoteHostRegisterProject",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "register a remote project path"
+  },
+  {
+   "name": "pi-desktop/remoteHost/sessions",
+   "const": "remoteHostSessions",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "list sessions on remote host"
+  },
+  {
+   "name": "pi-desktop/remoteHost/createSession",
+   "const": "remoteHostCreateSession",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "create session on remote host"
+  },
+  {
+   "name": "pi-desktop/remoteHost/syncProviders",
+   "const": "remoteHostSyncProviders",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/remote-session-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "push provider ids to remote host"
+  },
+  {
+   "name": "pi-desktop/providers/list",
+   "const": "providersList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "list runtime providers (host+plugins) and enrich"
+  },
+  {
+   "name": "pi-desktop/providers/reorder",
+   "const": "providersReorder",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "providers.reorder",
+   "layer": "host-rpc",
+   "notes": "host providers.reorder"
+  },
+  {
+   "name": "pi-desktop/providers/create",
+   "const": "providersCreate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "providers.create",
+   "layer": "host-rpc",
+   "notes": "host providers.create then catalog update"
+  },
+  {
+   "name": "pi-desktop/providers/update",
+   "const": "providersUpdate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "providers.update",
+   "layer": "host-rpc",
+   "notes": "host providers.update then catalog update"
+  },
+  {
+   "name": "pi-desktop/providers/delete",
+   "const": "providersDelete",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "providers.delete",
+   "layer": "host-rpc",
+   "notes": "host providers.delete plus catalog invalidation"
+  },
+  {
+   "name": "pi-desktop/providers/setSecret",
+   "const": "providersSetSecret",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": "providers.setSecret",
+   "layer": "host-rpc",
+   "notes": "host providers.setSecret"
+  },
+  {
+   "name": "pi-desktop/providers/testConnection",
+   "const": "providersTest",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host testConnection then HTTPS endpoint probe"
+  },
+  {
+   "name": "pi-desktop/jev/test",
+   "const": "jevTest",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/jev-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "HTTPS probe of a TypeSafe Jev API key"
+  },
+  {
+   "name": "pi-desktop/providers/listModels",
+   "const": "providersListModels",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host model cache plus live model discovery/probe"
+  },
+  {
+   "name": "pi-desktop/providers/lookupModel",
+   "const": "providersLookupModel",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "look up one model in local models.dev snapshot"
+  },
+  {
+   "name": "pi-desktop/providers/refreshModelCatalog",
+   "const": "providersRefreshModelCatalog",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "refresh models.dev catalog over HTTPS"
+  },
+  {
+   "name": "pi-desktop/providers/modelCatalogStatus",
+   "const": "providersModelCatalogStatus",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "models.dev catalog status"
+  },
+  {
+   "name": "pi-desktop/providers/oauth/vendors",
+   "const": "providersOauthVendors",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "list vendor OAuth providers"
+  },
+  {
+   "name": "pi-desktop/providers/oauth/start",
+   "const": "providersOauthStart",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "start vendor OAuth login (loopback/http)"
+  },
+  {
+   "name": "pi-desktop/providers/oauth/respond",
+   "const": "providersOauthRespond",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "answer OAuth prompt"
+  },
+  {
+   "name": "pi-desktop/providers/oauth/cancel",
+   "const": "providersOauthCancel",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "cancel OAuth login"
+  },
+  {
+   "name": "pi-desktop/providers/oauth/delete",
+   "const": "providersOauthDelete",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/provider-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "delete stored OAuth account"
+  },
+  {
+   "name": "pi-desktop/plugin/list",
+   "const": "pluginList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": "plugins.list",
+   "layer": "host-rpc",
+   "notes": "host plugins.list plus settings/scope enrichment"
+  },
+  {
+   "name": "pi-desktop/plugin/rendererCall",
+   "const": "pluginRendererCall",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "call a plugin's renderer slot handler"
+  },
+  {
+   "name": "pi-desktop/plugin/composerTransform",
+   "const": "pluginComposerTransform",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "run a plugin composer transform action"
+  },
+  {
+   "name": "pi-desktop/plugin/importExtension",
+   "const": "pluginImportExtension",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/agent-extensions-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog picker then host plugins.loadDev and load dev plugin"
+  },
+  {
+   "name": "pi-desktop/extensions/commands/run",
+   "const": "extensionsCommandRun",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/agent-extensions-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "run extension command through agent sidecar"
+  },
+  {
+   "name": "pi-desktop/extensions/ui/respond",
+   "const": "extensionsUiRespond",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/agent-extensions-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "answer extension UI prompt in bridge"
+  },
+  {
+   "name": "pi-desktop/plugin/loadDev",
+   "const": "pluginLoadDev",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog.showOpenDialog to pick a dev plugin folder"
+  },
+  {
+   "name": "pi-desktop/plugin/loadDevConfirm",
+   "const": "pluginLoadDevConfirm",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host plugins.loadDev then load/watch dev plugin"
+  },
+  {
+   "name": "pi-desktop/plugin/reload",
+   "const": "pluginReload",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "reload plugin through plugin runtime, host plugins.list"
+  },
+  {
+   "name": "pi-desktop/plugin/reloadConfirm",
+   "const": "pluginReloadConfirm",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "commit widened permissions and reload plugin"
+  },
+  {
+   "name": "pi-desktop/plugin/createFromTemplate",
+   "const": "pluginCreateFromTemplate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog picker then host plugins.createFromTemplate"
+  },
+  {
+   "name": "pi-desktop/plugin/installFromPath",
+   "const": "pluginInstallFromPath",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog picker then host plugins.installFromPath"
+  },
+  {
+   "name": "pi-desktop/plugin/installFromPackage",
+   "const": "pluginInstallFromPackage",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog picker then host plugins.installFromPackage"
+  },
+  {
+   "name": "pi-desktop/plugin/enable",
+   "const": "pluginEnable",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host plugins.enable then load plugin runtime"
+  },
+  {
+   "name": "pi-desktop/plugin/disable",
+   "const": "pluginDisable",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "close views, unload runtime, host plugins.disable"
+  },
+  {
+   "name": "pi-desktop/plugin/setScope",
+   "const": "pluginSetScope",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": "plugins.setScope",
+   "layer": "host-rpc",
+   "notes": "host plugins.setScope plus scope bookkeeping"
+  },
+  {
+   "name": "pi-desktop/plugin/uninstall",
+   "const": "pluginUninstall",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "unload runtime, host plugins.uninstall"
+  },
+  {
+   "name": "pi-desktop/plugin/setAutoUpdate",
+   "const": "pluginSetAutoUpdate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": "plugins.setAutoUpdate",
+   "layer": "host-rpc",
+   "notes": "host plugins.setAutoUpdate"
+  },
+  {
+   "name": "pi-desktop/plugin/settings/get",
+   "const": "pluginSettingsGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "plugin settings from plugin runtime"
+  },
+  {
+   "name": "pi-desktop/plugin/settings/set",
+   "const": "pluginSettingsSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "persist plugin settings and broadcast change"
+  },
+  {
+   "name": "pi-desktop/plugin/openPanel",
+   "const": "pluginOpenPanel",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "open plugin panel BrowserWindow"
+  },
+  {
+   "name": "pi-desktop/pluginLauncher/toggle",
+   "const": "pluginLauncherToggle",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "show/hide launcher BrowserWindow"
+  },
+  {
+   "name": "pi-desktop/pluginLauncher/dismiss",
+   "const": "pluginLauncherDismiss",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/app-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "hide launcher window via BrowserWindow.fromWebContents"
+  },
+  {
+   "name": "pi-desktop/pluginLauncher/catalog",
+   "const": "pluginLauncherCatalog",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-launcher-ipc.ts",
+   "method": "plugins.list",
+   "layer": "host-rpc",
+   "notes": "host plugins.list filtered to launcher apps"
+  },
+  {
+   "name": "pi-desktop/pluginLauncher/openApp",
+   "const": "pluginLauncherOpenApp",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-launcher-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "launch a local app via localApps.launch"
+  },
+  {
+   "name": "pi-desktop/pluginLauncher/contentHeight",
+   "const": "pluginLauncherContentHeight",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-launcher-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "resize launcher window to measured content height"
+  },
+  {
+   "name": "pi-desktop/pluginLauncher/openMarket",
+   "const": "pluginLauncherOpenMarket",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-launcher-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "hide launcher, focus main window on market"
+  },
+  {
+   "name": "pi-desktop/plugin/themes",
+   "const": "pluginThemes",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "plugin contribution themes from runtime"
+  },
+  {
+   "name": "pi-desktop/plugin/providerCatalog",
+   "const": "pluginProviderCatalog",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "plugin-declared providers for settings"
+  },
+  {
+   "name": "pi-desktop/plugin/scenicThemes/destinations",
+   "const": "pluginScenicThemesDestinations",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "enumerate plugin scenic theme destinations"
+  },
+  {
+   "name": "pi-desktop/plugin/scenicThemes/setBlur",
+   "const": "pluginScenicThemesSetBlur",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "persist scenic theme blur through plugin runtime"
+  },
+  {
+   "name": "pi-desktop/plugin/services",
+   "const": "pluginServices",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "plugin service states"
+  },
+  {
+   "name": "pi-desktop/plugin/views",
+   "const": "pluginViews",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "enumerate contributed plugin views for the shell"
+  },
+  {
+   "name": "pi-desktop/plugin/view/open",
+   "const": "pluginViewOpen",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "create/show plugin WebContentsView for a tab"
+  },
+  {
+   "name": "pi-desktop/plugin/view/close",
+   "const": "pluginViewClose",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "close plugin WebContentsView"
+  },
+  {
+   "name": "pi-desktop/plugin/view/setBounds",
+   "const": "pluginViewSetBounds",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "set plugin WebContentsView bounds"
+  },
+  {
+   "name": "pi-desktop/plugin/view/setVisible",
+   "const": "pluginViewSetVisible",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "show/hide plugin WebContentsView"
+  },
+  {
+   "name": "pi-desktop/plugin/session/active",
+   "const": "pluginSessionActive",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "record shell's active session for plugin snapshots"
+  },
+  {
+   "name": "pi-desktop/plugin/composer/suggestionResult",
+   "const": "pluginComposerSuggestionResult",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/plugin-ui-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "settle pending composer suggestion waiter"
+  },
+  {
+   "name": "pi-desktop/mcp/list",
+   "const": "mcpList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": "mcp.list",
+   "layer": "host-rpc",
+   "notes": "host mcp.list plus user-MCP merge for workspace"
+  },
+  {
+   "name": "pi-desktop/mcp/upsert",
+   "const": "mcpUpsert",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": "mcp.upsert",
+   "layer": "host-rpc",
+   "notes": "host mcp.upsert then refresh capabilities"
+  },
+  {
+   "name": "pi-desktop/mcp/remove",
+   "const": "mcpRemove",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": "mcp.remove",
+   "layer": "host-rpc",
+   "notes": "host mcp.remove, drop OAuth, refresh"
+  },
+  {
+   "name": "pi-desktop/mcp/setEnabled",
+   "const": "mcpSetEnabled",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": "mcp.setEnabled",
+   "layer": "host-rpc",
+   "notes": "host mcp.setEnabled"
+  },
+  {
+   "name": "pi-desktop/mcp/setScope",
+   "const": "mcpSetScope",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": "mcp.setScope",
+   "layer": "host-rpc",
+   "notes": "host mcp.setScope"
+  },
+  {
+   "name": "pi-desktop/mcp/transfer",
+   "const": "mcpTransfer",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": "mcp.transfer",
+   "layer": "host-rpc",
+   "notes": "host mcp.transfer plus OAuth transfer"
+  },
+  {
+   "name": "pi-desktop/mcp/test",
+   "const": "mcpTest",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "spawn/probe the MCP server then persist status"
+  },
+  {
+   "name": "pi-desktop/mcp/oauth/start",
+   "const": "mcpOauthStart",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "run MCP OAuth flow via McpOAuthManager"
+  },
+  {
+   "name": "pi-desktop/mcp/oauth/cancel",
+   "const": "mcpOauthCancel",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "cancel in-flight MCP OAuth login"
+  },
+  {
+   "name": "pi-desktop/mcp/import",
+   "const": "mcpImport",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": "mcp.upsert",
+   "layer": "host-rpc",
+   "notes": "parse pasted MCP config, host mcp.upsert per server"
+  },
+  {
+   "name": "pi-desktop/mcp/importScan",
+   "const": "mcpImportScan",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-import-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "scan external MCP configs on disk"
+  },
+  {
+   "name": "pi-desktop/mcp/importRun",
+   "const": "mcpImportRun",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-import-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "import scanned MCP servers via host mcp.upsert"
+  },
+  {
+   "name": "pi-desktop/mcp/market/search",
+   "const": "mcpMarketSearch",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/mcp-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "query MCP registry catalog over HTTPS"
+  },
+  {
+   "name": "pi-desktop/skill/list",
+   "const": "skillList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.list",
+   "layer": "host-rpc",
+   "notes": "host skills.list"
+  },
+  {
+   "name": "pi-desktop/skill/builtin/list",
+   "const": "skillBuiltinList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "builtin skill catalog merged with disabled settings"
+  },
+  {
+   "name": "pi-desktop/skill/builtin/setEnabled",
+   "const": "skillBuiltinSetEnabled",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.setBuiltinEnabled",
+   "layer": "host-rpc",
+   "notes": "host skills.setBuiltinEnabled"
+  },
+  {
+   "name": "pi-desktop/skill/create",
+   "const": "skillCreate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.create",
+   "layer": "host-rpc",
+   "notes": "host skills.create"
+  },
+  {
+   "name": "pi-desktop/skill/import",
+   "const": "skillImport",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.import",
+   "layer": "electron-native",
+   "notes": "dialog picker then host skills.import"
+  },
+  {
+   "name": "pi-desktop/skill/importScan",
+   "const": "skillImportScan",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-import-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "scan external agent skills on disk"
+  },
+  {
+   "name": "pi-desktop/skill/importRun",
+   "const": "skillImportRun",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/agent-import-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "import scanned skills via host calls"
+  },
+  {
+   "name": "pi-desktop/skill/market/search",
+   "const": "skillMarketSearch",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "search remote skill marketplace over HTTPS"
+  },
+  {
+   "name": "pi-desktop/skill/market/fetch",
+   "const": "skillMarketFetch",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "fetch one skill document from marketplace"
+  },
+  {
+   "name": "pi-desktop/skill/update",
+   "const": "skillUpdate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.update",
+   "layer": "host-rpc",
+   "notes": "host skills.update"
+  },
+  {
+   "name": "pi-desktop/skill/remove",
+   "const": "skillRemove",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.remove",
+   "layer": "host-rpc",
+   "notes": "host skills.remove"
+  },
+  {
+   "name": "pi-desktop/skill/setEnabled",
+   "const": "skillSetEnabled",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.setEnabled",
+   "layer": "host-rpc",
+   "notes": "host skills.setEnabled"
+  },
+  {
+   "name": "pi-desktop/skill/setScope",
+   "const": "skillSetScope",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.setScope",
+   "layer": "host-rpc",
+   "notes": "host skills.setScope"
+  },
+  {
+   "name": "pi-desktop/skill/transfer",
+   "const": "skillTransfer",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.transfer",
+   "layer": "host-rpc",
+   "notes": "host skills.transfer"
+  },
+  {
+   "name": "pi-desktop/skill/read",
+   "const": "skillRead",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "skills.read",
+   "layer": "host-rpc",
+   "notes": "host skills.read"
+  },
+  {
+   "name": "pi-desktop/skill/reveal",
+   "const": "skillReveal",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host skills.read then shell.showItemInFolder"
+  },
+  {
+   "name": "pi-desktop/subagent/list",
+   "const": "subagentList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.list",
+   "layer": "host-rpc",
+   "notes": "host agents.list"
+  },
+  {
+   "name": "pi-desktop/subagent/catalog",
+   "const": "subagentCatalog",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "build subagent catalogue from skills, modes, session mode"
+  },
+  {
+   "name": "pi-desktop/subagent/create",
+   "const": "subagentCreate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.create",
+   "layer": "host-rpc",
+   "notes": "host agents.create"
+  },
+  {
+   "name": "pi-desktop/subagent/update",
+   "const": "subagentUpdate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.update",
+   "layer": "host-rpc",
+   "notes": "host agents.update"
+  },
+  {
+   "name": "pi-desktop/subagent/read",
+   "const": "subagentRead",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.read",
+   "layer": "host-rpc",
+   "notes": "host agents.read"
+  },
+  {
+   "name": "pi-desktop/subagent/remove",
+   "const": "subagentRemove",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.remove",
+   "layer": "host-rpc",
+   "notes": "host agents.remove"
+  },
+  {
+   "name": "pi-desktop/subagent/setEnabled",
+   "const": "subagentSetEnabled",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.setEnabled",
+   "layer": "host-rpc",
+   "notes": "host agents.setEnabled"
+  },
+  {
+   "name": "pi-desktop/subagent/setScope",
+   "const": "subagentSetScope",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.setScope",
+   "layer": "host-rpc",
+   "notes": "host agents.setScope"
+  },
+  {
+   "name": "pi-desktop/subagent/setBuiltinEnabled",
+   "const": "subagentSetBuiltinEnabled",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": "agents.setBuiltinEnabled",
+   "layer": "host-rpc",
+   "notes": "host agents.setBuiltinEnabled"
+  },
+  {
+   "name": "pi-desktop/subagent/reveal",
+   "const": "subagentReveal",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/skills-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host agents.read then shell.showItemInFolder"
+  },
+  {
+   "name": "pi-desktop/market/refresh",
+   "const": "marketRefresh",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.refresh",
+   "layer": "host-rpc",
+   "notes": "host market.refresh"
+  },
+  {
+   "name": "pi-desktop/market/search",
+   "const": "marketSearch",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.search",
+   "layer": "host-rpc",
+   "notes": "host market.search"
+  },
+  {
+   "name": "pi-desktop/market/browse",
+   "const": "marketBrowse",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.browse",
+   "layer": "host-rpc",
+   "notes": "host market.browse with paging/filter shaping"
+  },
+  {
+   "name": "pi-desktop/market/getDetail",
+   "const": "marketGetDetail",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.getDetail",
+   "layer": "host-rpc",
+   "notes": "host market.getDetail"
+  },
+  {
+   "name": "pi-desktop/market/install",
+   "const": "marketInstall",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host market.install then load plugin into plugin runtime"
+  },
+  {
+   "name": "pi-desktop/market/checkUpdates",
+   "const": "marketCheckUpdates",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.checkUpdates",
+   "layer": "host-rpc",
+   "notes": "host market.checkUpdates"
+  },
+  {
+   "name": "pi-desktop/market/applyUpdates",
+   "const": "marketApplyUpdates",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host market.applyUpdates then reload changed plugins"
+  },
+  {
+   "name": "pi-desktop/market/cancelInstall",
+   "const": "marketCancelInstall",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.cancelInstall",
+   "layer": "host-rpc",
+   "notes": "host market.cancelInstall"
+  },
+  {
+   "name": "pi-desktop/market/reviewSummaries",
+   "const": "marketReviewSummaries",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.reviewSummaries",
+   "layer": "host-rpc",
+   "notes": "host market.reviewSummaries"
+  },
+  {
+   "name": "pi-desktop/market/reviewTickers",
+   "const": "marketReviewTickers",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.reviewTickers",
+   "layer": "host-rpc",
+   "notes": "host market.reviewTickers"
+  },
+  {
+   "name": "pi-desktop/market/reviews",
+   "const": "marketReviews",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": "market.reviews",
+   "layer": "host-rpc",
+   "notes": "host market.reviews"
+  },
+  {
+   "name": "pi-desktop/commandPalette/search",
+   "const": "commandPaletteSearch",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "merge builtin, plugin and skill commands for palette"
+  },
+  {
+   "name": "pi-desktop/commandPalette/execute",
+   "const": "commandPaletteExecute",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/market-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "run palette command (plugin/extension/local app)"
+  },
+  {
+   "name": "pi-desktop/log/openFolder",
+   "const": "logOpenFolder",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/diagnostics-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "mkdir logs dir then shell.openPath"
+  },
+  {
+   "name": "pi-desktop/startupAnimation/status",
+   "const": "startupAnimationStatus",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/startup-animation-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "resolve startup animation file from data dir"
+  },
+  {
+   "name": "pi-desktop/startupAnimation/openFolder",
+   "const": "startupAnimationOpenFolder",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/startup-animation-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "mkdir then shell.openPath animation folder"
+  },
+  {
+   "name": "pi-desktop/devtools/toggle",
+   "const": "devtoolsToggle",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/diagnostics-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "toggle devtools on main window webContents"
+  },
+  {
+   "name": "pi-desktop/composer/pickFiles",
+   "const": "composerPickFiles",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog file picker for composer attachments"
+  },
+  {
+   "name": "pi-desktop/composer/pickPhotos",
+   "const": "composerPickPhotos",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dialog image picker for composer"
+  },
+  {
+   "name": "pi-desktop/composer/importFiles",
+   "const": "composerImportFiles",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "copy picked files into session attachments, host session.get"
+  },
+  {
+   "name": "pi-desktop/composer/pasteFiles",
+   "const": "composerPasteFiles",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "copy pasted file paths into attachments"
+  },
+  {
+   "name": "pi-desktop/composer/readClipboardDirectories",
+   "const": "composerReadClipboardDirectories",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "read file paths from Electron clipboard"
+  },
+  {
+   "name": "pi-desktop/clipboard/recordPaste",
+   "const": "clipboardRecordPaste",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "record clipboard paste in history"
+  },
+  {
+   "name": "pi-desktop/composer/commands",
+   "const": "composerCommands",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/composer-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "build slash-command list from plugins, skills, MCP, templates"
+  },
+  {
+   "name": "pi-desktop/workspace/diff",
+   "const": "workspaceDiff",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host workspace.get then local git diff collection"
+  },
+  {
+   "name": "pi-desktop/workspace/review/rollback",
+   "const": "workspaceReviewRollback",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "review.rollback",
+   "layer": "host-rpc",
+   "notes": "host review.rollback"
+  },
+  {
+   "name": "pi-desktop/workspace/review/turns",
+   "const": "workspaceReviewTurns",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "review.turns",
+   "layer": "host-rpc",
+   "notes": "host review.turns"
+  },
+  {
+   "name": "pi-desktop/workspace/review/changes",
+   "const": "workspaceReviewChanges",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "review.changes",
+   "layer": "host-rpc",
+   "notes": "host review.changes"
+  },
+  {
+   "name": "pi-desktop/workspace/review/context",
+   "const": "workspaceReviewContext",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "review.context",
+   "layer": "host-rpc",
+   "notes": "host review.context"
+  },
+  {
+   "name": "pi-desktop/workspace/review/openFile",
+   "const": "workspaceReviewOpenFile",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "host review.fileTarget then shell open/reveal"
+  },
+  {
+   "name": "pi-desktop/workspace/review/rollbackFile",
+   "const": "workspaceReviewRollbackFile",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "review.rollbackFile",
+   "layer": "host-rpc",
+   "notes": "host review.rollbackFile"
+  },
+  {
+   "name": "pi-desktop/browser/navigate",
+   "const": "browserNavigate",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "navigate plugin browser WebContentsView guest"
+  },
+  {
+   "name": "pi-desktop/browser/action",
+   "const": "browserAction",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "drive plugin browser guest (click/type/scroll)"
+  },
+  {
+   "name": "pi-desktop/browser/setBounds",
+   "const": "browserSetBounds",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "stub: bounds owned by renderer, returns ok"
+  },
+  {
+   "name": "pi-desktop/browser/setVisible",
+   "const": "browserSetVisible",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "show/hide plugin browser guest view"
+  },
+  {
+   "name": "pi-desktop/browser/openExternal",
+   "const": "browserOpenExternal",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "shell.openExternal after URL allow-list"
+  },
+  {
+   "name": "pi-desktop/browser/getState",
+   "const": "browserGetState",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "browser guest view state"
+  },
+  {
+   "name": "pi-desktop/browser/getPages",
+   "const": "browserGetPages",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "per-session browser guest pages"
+  },
+  {
+   "name": "pi-desktop/fs/list",
+   "const": "fsList",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "list workspace directory entries"
+  },
+  {
+   "name": "pi-desktop/fs/read",
+   "const": "fsRead",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read text file for preview"
+  },
+  {
+   "name": "pi-desktop/fs/readImageDataUrl",
+   "const": "fsReadImageDataUrl",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read image and encode as data URL"
+  },
+  {
+   "name": "pi-desktop/stats/getTokenUsageHistory",
+   "const": "statsGetTokenUsageHistory",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": "stats.getTokenUsageHistory",
+   "layer": "host-rpc",
+   "notes": "host stats.getTokenUsageHistory"
+  },
+  {
+   "name": "pi-desktop/fs/reveal",
+   "const": "fsReveal",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "shell.showItemInFolder for a path"
+  },
+  {
+   "name": "pi-desktop/fs/open",
+   "const": "fsOpen",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "shell.openPath for a file"
+  },
+  {
+   "name": "pi-desktop/fs/index",
+   "const": "fsIndex",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "index workspace tree for chat refs"
+  },
+  {
+   "name": "pi-desktop/fs/search",
+   "const": "fsSearch",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "fuzzy file search over workspace index"
+  },
+  {
+   "name": "pi-desktop/fs/resolveRef",
+   "const": "fsResolveRef",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/workspace-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "resolve @path chat reference to a file"
+  },
+  {
+   "name": "pi-desktop/window/setWorkPanelReservation",
+   "const": "windowSetWorkPanelReservation",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "resize main window work-panel reservation"
+  },
+  {
+   "name": "pi-desktop/window/setWorkPanelChatWidth",
+   "const": "windowSetWorkPanelChatWidth",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "set main window chat column width"
+  },
+  {
+   "name": "pi-desktop/window/setBackgroundColor",
+   "const": "windowSetBackgroundColor",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "set BrowserWindow background colour / translucency"
+  },
+  {
+   "name": "pi-desktop/window/control",
+   "const": "windowControl",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "minimize/maximize/close the main BrowserWindow"
+  },
+  {
+   "name": "pi-desktop/window/closeBehavior/get",
+   "const": "closeBehaviorGet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "read close-to-tray preference"
+  },
+  {
+   "name": "pi-desktop/window/closeBehavior/set",
+   "const": "closeBehaviorSet",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "persist close-to-tray and apply tray behaviour"
+  },
+  {
+   "name": "pi-desktop/window/lifecycleDialog/ready",
+   "const": "lifecycleDialogReady",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "mark lifecycle dialog renderer ready (BrowserWindow sender)"
+  },
+  {
+   "name": "pi-desktop/window/lifecycleDialog/respond",
+   "const": "lifecycleDialogRespond",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "resolve quit/close dialog and drive tray/quit"
+  },
+  {
+   "name": "pi-desktop/menu/rendererReady",
+   "const": "menuRendererReady",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "mark app menu renderer ready for main window"
+  },
+  {
+   "name": "pi-desktop/workPanel/tabMenu",
+   "const": "workPanelTabMenu",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "popup native tab context Menu at cursor"
+  },
+  {
+   "name": "pi-desktop/tray/setSessionPreferences",
+   "const": "traySetSessionPreferences",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "update tray session list preferences"
+  },
+  {
+   "name": "pi-desktop/menu/nativeAction",
+   "const": "nativeMenuAction",
+   "kind": "invoke",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/window-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "execute native menu action on focused window"
+  },
+  {
+   "name": "pi-desktop/event/pluginChanged",
+   "const": "pluginChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/index.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "fan-out of plugin/market/skill change to renderer"
+  },
+  {
+   "name": "pi-desktop/plugin/event/installProgress",
+   "const": "pluginInstallProgress",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/host.ts",
+   "method": "plugin.installProgress",
+   "layer": "host-rpc",
+   "notes": "forwards host notification plugin.installProgress"
+  },
+  {
+   "name": "pi-desktop/app/event/settingsChanged",
+   "const": "settingsChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/plugin-theme-services.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "app settings mutation broadcast (theme/subagent style)"
+  },
+  {
+   "name": "pi-desktop/configSync/event/changed",
+   "const": "configSyncChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/config-sync-ipc.ts",
+   "method": "configSync.changed",
+   "layer": "host-rpc",
+   "notes": "forwards host configSync.changed"
+  },
+  {
+   "name": "pi-desktop/backgroundTasks/event/changed",
+   "const": "backgroundTasksChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/host.ts",
+   "method": "backgroundTasks.changed",
+   "layer": "host-rpc",
+   "notes": "forwards host backgroundTasks.changed"
+  },
+  {
+   "name": "pi-desktop/configSync/event/progress",
+   "const": "configSyncProgress",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/host.ts",
+   "method": "configSync.progress",
+   "layer": "host-rpc",
+   "notes": "forwards host configSync.progress"
+  },
+  {
+   "name": "pi-desktop/extensions/event/uiPrompt",
+   "const": "extensionsUiPrompt",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/index.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "extension UI prompt from agent extension bridge"
+  },
+  {
+   "name": "pi-desktop/extensions/event/status",
+   "const": "extensionsStatus",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/index.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "extension status broadcast"
+  },
+  {
+   "name": "pi-desktop/pluginLauncher/event/shown",
+   "const": "pluginLauncherShown",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/launcher.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "launcher window webContents.send on show"
+  },
+  {
+   "name": "pi-desktop/agent/event/message",
+   "const": "agentMessage",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/remote/remote-event-bridge.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "agent event fan-out from sidecar/host to renderers"
+  },
+  {
+   "name": "pi-desktop/agent/event/queueChanged",
+   "const": "agentQueueChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/startup.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "queued turn change notification"
+  },
+  {
+   "name": "pi-desktop/app/event/hostStatus",
+   "const": "hostStatus",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/startup.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "host boot/health status push"
+  },
+  {
+   "name": "pi-desktop/app/event/toast",
+   "const": "toast",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/index.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "toast message fan-out"
+  },
+  {
+   "name": "pi-desktop/network/event/insecureEndpointNotice",
+   "const": "insecureEndpointNotice",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/network-notice.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "network policy notice for plaintext endpoint"
+  },
+  {
+   "name": "pi-desktop/browser/event/state",
+   "const": "browserState",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/plugin-services.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "browser guest view state change"
+  },
+  {
+   "name": "pi-desktop/browser/event/preview",
+   "const": "browserPreview",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/plugin-services.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "browser preview / external open request"
+  },
+  {
+   "name": "pi-desktop/browser/event/openFile",
+   "const": "browserOpenFile",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/plugin-services.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "browser download open-file request"
+  },
+  {
+   "name": "pi-desktop/plugin/view/event/reveal",
+   "const": "pluginViewReveal",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/plugin-services.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "plugin asks shell to reveal its WebContentsView"
+  },
+  {
+   "name": "pi-desktop/plugin/composer/event/suggestion",
+   "const": "pluginComposerSuggestion",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/composer-suggestion.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "composer suggestion offer to renderer"
+  },
+  {
+   "name": "pi-desktop/composer/event/fileLines",
+   "const": "composerFileLines",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/plugin-services.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "file line selection pushed to composer"
+  },
+  {
+   "name": "pi-desktop/window/event/maximized",
+   "const": "windowMaximized",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/window.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "BrowserWindow maximize state change"
+  },
+  {
+   "name": "pi-desktop/window/event/fullscreen",
+   "const": "windowFullScreen",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/window.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "BrowserWindow fullscreen state change"
+  },
+  {
+   "name": "pi-desktop/window/event/workPanelResize",
+   "const": "windowWorkPanelResize",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/window.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "live resize phase from BrowserWindow"
+  },
+  {
+   "name": "pi-desktop/window/event/lifecycleDialogRequest",
+   "const": "lifecycleDialogRequest",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/close-behavior.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "quit/close dialog request via webContents.send"
+  },
+  {
+   "name": "pi-desktop/window/event/lifecycleDialogDismiss",
+   "const": "lifecycleDialogDismiss",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/close-behavior.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "dismiss lifecycle dialog in renderer"
+  },
+  {
+   "name": "pi-desktop/menu/event/command",
+   "const": "menuCommand",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/app-lifecycle.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "application menu command dispatched to renderer"
+  },
+  {
+   "name": "pi-desktop/tray/event/sessionActivated",
+   "const": "traySessionActivated",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/bootstrap/app-lifecycle.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "tray session selection"
+  },
+  {
+   "name": "pi-desktop/notification/event/changed",
+   "const": "notificationChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/plans.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "notification list changed push"
+  },
+  {
+   "name": "pi-desktop/session/event/changed",
+   "const": "sessionsChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/index.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "session list changed push"
+  },
+  {
+   "name": "pi-desktop/remote/event/interactions",
+   "const": "remoteInteractions",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/remote/remote-event-bridge.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "remote host interaction updates"
+  },
+  {
+   "name": "pi-desktop/notification/event/activated",
+   "const": "notificationActivated",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/ipc/notification-ipc.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "native notification click focuses window"
+  },
+  {
+   "name": "pi-desktop/notification/event/sound",
+   "const": "notificationSound",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/plugin-services.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "ask renderer to play notification sound"
+  },
+  {
+   "name": "pi-desktop/plans/event/changed",
+   "const": "plansChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/host.ts",
+   "method": "plans.changed",
+   "layer": "host-rpc",
+   "notes": "forwards host plans.changed"
+  },
+  {
+   "name": "pi-desktop/modes/event/changed",
+   "const": "modesChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/host.ts",
+   "method": "modes.changed",
+   "layer": "host-rpc",
+   "notes": "forwards host modes.changed"
+  },
+  {
+   "name": "pi-desktop/modes/event/catalogChanged",
+   "const": "modesCatalogChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/mode-services.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "mode catalog reloaded push"
+  },
+  {
+   "name": "pi-desktop/todos/event/changed",
+   "const": "todosChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/runtime/host.ts",
+   "method": "todos.changed",
+   "layer": "host-rpc",
+   "notes": "forwards host todos.changed"
+  },
+  {
+   "name": "pi-desktop/providers/oauth/event",
+   "const": "providersOauth",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/index.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "vendor OAuth progress events"
+  },
+  {
+   "name": "pi-desktop/mcp/oauth/event",
+   "const": "mcpOauth",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/services/plugin-services.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "MCP OAuth progress events"
+  },
+  {
+   "name": "pi-desktop/updates/event/state",
+   "const": "updatesState",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/updater.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "electron-updater state change"
+  },
+  {
+   "name": "pi-desktop/voice/event/stateChanged",
+   "const": "voiceStateChanged",
+   "kind": "event",
+   "registered": false,
+   "handlerFile": null,
+   "method": null,
+   "layer": "unregistered",
+   "notes": "declared channel never emitted; voice-service sends legacy 'voice:stateChanged'"
+  },
+  {
+   "name": "pi-desktop/voice/event/modelProgress",
+   "const": "voiceModelProgress",
+   "kind": "event",
+   "registered": false,
+   "handlerFile": null,
+   "method": null,
+   "layer": "unregistered",
+   "notes": "declared channel never emitted; voice-service sends legacy 'voice:modelProgress'"
+  },
+  {
+   "name": "pi-desktop/voice/live/event/changed",
+   "const": "liveVoiceChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/live-voice/runtime.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "live call view pushed to owner frame"
+  },
+  {
+   "name": "pi-desktop/voice/live/event/port",
+   "const": "liveVoicePort",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/live-voice/audio-port.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "MessageChannelMain port handed to owner frame"
+  },
+  {
+   "name": "pi-desktop/voice/live/event/control",
+   "const": "liveVoiceControl",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/live-voice/runtime.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "live voice control event to owner frame"
+  },
+  {
+   "name": "pi-desktop/voice/live/event/transcript",
+   "const": "liveVoiceTranscript",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/live-voice/runtime.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "live voice transcript event to owner frame"
+  },
+  {
+   "name": "pi-desktop/voice/live/event/widgetState",
+   "const": "liveVoiceWidgetState",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/live-voice/widget-window.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "widget BrowserWindow webContents.send"
+  },
+  {
+   "name": "pi-desktop/voice/live/event/widgetAction",
+   "const": "liveVoiceWidgetAction",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/live-voice/widget-window.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "widget action forwarded to main window"
+  },
+  {
+   "name": "pi-desktop/computer/event/grantChanged",
+   "const": "computerGrantChanged",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/index.ts",
+   "method": null,
+   "layer": "node-js",
+   "notes": "computer-use grant view push"
+  },
+  {
+   "name": "pi-desktop/computer/event/cursor",
+   "const": "computerCursor",
+   "kind": "event",
+   "registered": true,
+   "handlerFile": "apps/desktop/electron/main/computer-use/cursor-overlay.ts",
+   "method": null,
+   "layer": "electron-native",
+   "notes": "cursor overlay webContents.send draw commands"
+  },
+  {
+   "name": "pi-desktop/computer/event/step",
+   "const": "computerStep",
+   "kind": "event",
+   "registered": false,
+   "handlerFile": null,
+   "method": null,
+   "layer": "unregistered",
+   "notes": "declared channel never emitted anywhere in electron/main"
+  }
+ ]
+}

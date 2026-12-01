@@ -1,6 +1,6 @@
 [package]
 name = "pi-desktop-shell"
-version = "0.24.0"
+version = "0.24.0-fork.49"
 edition = "2021"
 publish = false
 description = "Tauri 2 shell for PI-Desktop: replaces the Electron main process while keeping the React renderer and the Rust host-core sidecar"

@@ -26,9 +26,69 @@ use tokio::sync::{oneshot, Mutex};
 /// `PROTOCOL_VERSION` in packages/shared/src/protocol.ts.
 pub const PROTOCOL_VERSION: u64 = 11;
 
+/// A failed host call, shaped like `AppError` in packages/shared/src/errors.ts
+/// so the renderer can still branch on `PROTOCOL_MISMATCH`, `NOT_FOUND`,
+/// `HOST_OVERLOADED`. host-core reports the machine-readable token in
+/// `error.data.errorCode`; the JSON-RPC number alone is not enough.
+#[derive(Debug, Clone)]
+pub struct HostError {
+    pub code: String,
+    pub message: String,
+    pub details: Value,
+    pub retriable: bool,
+}
+
+impl HostError {
+    pub fn local(code: &str, message: impl Into<String>) -> Self {
+        Self {
+            code: code.to_string(),
+            message: message.into(),
+            details: Value::Null,
+            retriable: false,
+        }
+    }
+
+    /// `{"code":-32601,"message":"...","data":{"errorCode":"NOT_FOUND",...}}`
+    fn from_rpc(error: &Value) -> Self {
+        let data = error.get("data").cloned().unwrap_or(Value::Null);
+        let code = data
+            .get("errorCode")
+            .and_then(|v| v.as_str())
+            .map(str::to_string)
+            .or_else(|| {
+                error
+                    .get("code")
+                    .and_then(|v| v.as_i64())
+                    .map(|code| format!("HOST_{code}"))
+            })
+            .unwrap_or_else(|| "INTERNAL".to_string());
+        let message = error
+            .get("message")
+            .and_then(|v| v.as_str())
+            .unwrap_or("host-core returned an error")
+            .to_string();
+        let retriable = data
+            .get("retriable")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+        Self {
+            code,
+            message,
+            details: data,
+            retriable,
+        }
+    }
+}
+
+impl std::fmt::Display for HostError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.code, self.message)
+    }
+}
+
 pub struct Inner {
     stdin: Mutex<ChildStdin>,
-    pending: Mutex<HashMap<u64, oneshot::Sender<Result<Value, String>>>>,
+    pending: Mutex<HashMap<u64, oneshot::Sender<Result<Value, HostError>>>>,
     next_id: AtomicU64,
     dead: AtomicBool,
 }
@@ -93,7 +153,7 @@ impl HostClient {
                                 if let Some(tx) = inner.pending.lock().await.remove(&id) {
                                     let outcome = match message.get("error") {
                                         Some(error) if !error.is_null() => {
-                                            Err(error.to_string())
+                                            Err(HostError::from_rpc(error))
                                         }
                                         _ => Ok(message.get("result").cloned().unwrap_or(Value::Null)),
                                     };
@@ -123,7 +183,7 @@ impl HostClient {
                 inner.dead.store(true, Ordering::SeqCst);
                 let pending = std::mem::take(&mut *inner.pending.lock().await);
                 for (_, tx) in pending {
-                    let _ = tx.send(Err("host-core exited".into()));
+                    let _ = tx.send(Err(HostError::local("HOST_UNAVAILABLE", "host-core exited")));
                 }
                 let _ = app.emit_event(json!({
                     "channel": "pi-desktop/app/event/hostStatus",
@@ -153,9 +213,9 @@ impl HostClient {
         Ok(client)
     }
 
-    pub async fn call(&self, method: &str, params: Value) -> Result<Value, String> {
+    pub async fn call(&self, method: &str, params: Value) -> Result<Value, HostError> {
         if self.inner.dead.load(Ordering::SeqCst) {
-            return Err("host-core is not running".into());
+            return Err(HostError::local("HOST_UNAVAILABLE", "host-core is not running"));
         }
         let id = self.inner.next_id.fetch_add(1, Ordering::SeqCst);
         let (tx, rx) = oneshot::channel();
@@ -167,26 +227,31 @@ impl HostClient {
             "method": method,
             "params": params,
         }))
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| HostError::local("INTERNAL", e.to_string()))?;
         line.push('\n');
         {
             let mut stdin = self.inner.stdin.lock().await;
             stdin
                 .write_all(line.as_bytes())
                 .await
-                .map_err(|e| format!("write to host-core failed: {e}"))?;
+                .map_err(|e| HostError::local("HOST_UNAVAILABLE", format!("write to host-core failed: {e}")))?;
             stdin
                 .flush()
                 .await
-                .map_err(|e| format!("flush to host-core failed: {e}"))?;
+                .map_err(|e| HostError::local("HOST_UNAVAILABLE", format!("flush to host-core failed: {e}")))?;
         }
 
         match tokio::time::timeout(Duration::from_secs(60), rx).await {
             Ok(Ok(result)) => result,
-            Ok(Err(_)) => Err("host-core dropped the request".into()),
+            Ok(Err(_)) => Err(HostError::local("HOST_UNAVAILABLE", "host-core dropped the request")),
             Err(_) => {
                 self.inner.pending.lock().await.remove(&id);
-                Err(format!("host-core call timed out: {method}"))
+                Err(HostError {
+                    code: "TIMEOUT".to_string(),
+                    message: format!("host-core call timed out: {method}"),
+                    details: json!({ "method": method }),
+                    retriable: true,
+                })
             }
         }
     }

@@ -11,15 +11,69 @@
 //!   * host-rpc      — a straight forward to the same JSON-RPC method the
 //!                     Electron handler called; see `PASSTHROUGH`.
 //!   * not ported    — everything still living in the Electron main process.
-//!                     They return `PI_IPC_UNIMPLEMENTED` so a missing port is
-//!                     visible in the UI and countable in the logs instead of
-//!                     silently resolving to `undefined`.
+//!                     They return `UNSUPPORTED` with the channel in the message
+//!                     so a missing port is visible in the UI and countable in
+//!                     the logs instead of silently resolving to `undefined`.
 
+use serde::Serialize;
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager, State};
 
 use crate::chrome;
-use crate::host::{EmitEvent, HostState};
+use crate::host::{EmitEvent, HostError, HostState};
+
+/// Mirrors `AppError` in packages/shared/src/errors.ts, which is exactly what
+/// the renderer's `invoke()` wrapper reads (`api.ts:373`). Tauri serialises the
+/// command's error type into the rejection payload, so this struct *is* the wire
+/// contract: dropping `code` here would collapse `PROTOCOL_MISMATCH`,
+/// `HOST_OVERLOADED` and `NOT_FOUND` into one indistinguishable "出错了".
+#[derive(Debug, Serialize)]
+pub struct AppError {
+    pub code: String,
+    pub message: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub details: Option<Value>,
+    pub retriable: bool,
+}
+
+impl AppError {
+    fn new(code: &str, message: impl Into<String>) -> Self {
+        Self {
+            code: code.to_string(),
+            message: message.into(),
+            details: None,
+            retriable: false,
+        }
+    }
+
+    fn with_details(mut self, details: Value) -> Self {
+        self.details = Some(details);
+        self
+    }
+}
+
+impl From<HostError> for AppError {
+    fn from(error: HostError) -> Self {
+        Self {
+            code: error.code,
+            message: error.message,
+            details: Some(error.details),
+            retriable: error.retriable,
+        }
+    }
+}
+
+/// `process.platform` spelling, not `std::env::consts::OS`: the renderer
+/// compares against "win32"/"darwin" (src/main.tsx:30, WindowControls.tsx:18).
+const fn node_platform() -> &'static str {
+    if cfg!(windows) {
+        "win32"
+    } else if cfg!(target_os = "macos") {
+        "darwin"
+    } else {
+        "linux"
+    }
+}
 
 /// Channels whose Electron handler is a near 1:1 forward to the Rust host.
 /// `(channel, host method)`. Every method here was checked against the dispatch
@@ -63,7 +117,7 @@ pub async fn pi_invoke(
     state: State<'_, HostState>,
     channel: String,
     args: Vec<Value>,
-) -> Result<Value, String> {
+) -> Result<Value, AppError> {
     let first = args.first().cloned().unwrap_or(Value::Null);
 
     match channel.as_str() {
@@ -88,7 +142,7 @@ pub async fn pi_invoke(
                 "protocolVersion": crate::host::PROTOCOL_VERSION,
                 "hostProtocolVersion": host_protocol,
                 "hostVersion": host_version,
-                "platform": std::env::consts::OS,
+                "platform": node_platform(),
                 "arch": std::env::consts::ARCH,
             }))
         }
@@ -111,8 +165,8 @@ pub async fn pi_invoke(
                 .to_string();
             let window = app
                 .get_webview_window("main")
-                .ok_or("main window missing")?;
-            chrome::control(&window, &action)
+                .ok_or_else(|| AppError::new("INTERNAL", "main window missing"))?;
+            chrome::control(&window, &action).map_err(|error| AppError::new("INTERNAL", error))
         }
         "pi-desktop/window/closeBehavior/get" => Ok(json!({
             "behavior": "quit",
@@ -131,7 +185,7 @@ pub async fn pi_invoke(
                 let color = if dark { (24u8, 24u8, 24u8, 255u8) } else { (255, 255, 255, 255) };
                 window
                     .set_background_color(Some(tauri::window::Color(color.0, color.1, color.2, color.3)))
-                    .map_err(|e| e.to_string())?;
+                    .map_err(|error| AppError::new("INTERNAL", error.to_string()))?;
             }
             Ok(Value::Null)
         }
@@ -153,18 +207,19 @@ pub async fn pi_invoke(
         })),
         other => {
             if let Some(method) = passthrough_method(other) {
-                let client = state.client().await?;
+                let client = state
+                    .client()
+                    .await
+                    .map_err(|error| AppError::new("HOST_UNAVAILABLE", error))?;
                 let params = match first {
                     Value::Null => json!({}),
                     value => value,
                 };
-                return client.call(method, params).await;
+                return client.call(method, params).await.map_err(AppError::from);
             }
-            let message = format!(
-                "PI_IPC_UNIMPLEMENTED: {other} is still served by the Electron main process"
-            );
-            eprintln!("[pi-shell] {message}");
-            Err(message)
+            let message = format!("{other} is still served by the Electron main process");
+            eprintln!("[pi-shell] PI_IPC_UNIMPLEMENTED: {other}");
+            Err(AppError::new("UNSUPPORTED", message).with_details(json!({ "channel": other })))
         }
     }
 }
