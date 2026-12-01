@@ -4,10 +4,11 @@
 
 mod bridge;
 mod chrome;
+mod fonts;
 mod host;
 
-use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 use tauri::window::Color;
+use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
 /// Injected before any page script: re-creates the preload contract
 /// (`window.piDesktop`) on top of Tauri. Kept in its own file because it is
@@ -22,6 +23,22 @@ fn main() {
             chrome::pi_start_drag,
         ])
         .setup(|app| {
+            // One data directory for the sidecar and the shell's own files, so
+            // `sidebar-preferences.json` and the host database stay in sync with
+            // an Electron install pointed at the same folder.
+            let data_dir = host::default_data_dir();
+            app.manage(host::Paths(data_dir.clone()));
+
+            // The platform must be known before the renderer's first paint
+            // (`src/main.tsx` sets `data-platform`), so it is injected as a
+            // constant instead of sniffed from the user agent, which WebView2
+            // and plugins are free to rewrite.
+            let init_script = format!(
+                "window.__PI_PLATFORM__ = {};\n{}",
+                serde_json::to_string(bridge::node_platform()).unwrap_or_else(|_| "\"linux\"".into()),
+                BRIDGE_SCRIPT
+            );
+
             let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
                 .title("PI-Desktop")
                 .inner_size(1440.0, 900.0)
@@ -32,7 +49,7 @@ fn main() {
                 .background_color(Color(24, 24, 24, 255))
                 .drag_and_drop(false)
                 .zoom_hotkeys_enabled(false)
-                .initialization_script(BRIDGE_SCRIPT)
+                .initialization_script(&init_script)
                 .visible(false)
                 // The renderer paints its own chrome in the first frame; showing
                 // the window only once the page has loaded avoids a blank flash
@@ -43,16 +60,16 @@ fn main() {
                 .build()?;
 
             let handle = app.handle().clone();
+            let sidecar_dir = data_dir.clone();
             tauri::async_runtime::spawn(async move {
                 match host::resolve_binary() {
                     Some(binary) => {
-                        let data_dir = host::default_data_dir();
                         eprintln!(
                             "[pi-shell] host-core: {} (data: {})",
                             binary.display(),
-                            data_dir.display()
+                            sidecar_dir.display()
                         );
-                        match host::HostClient::spawn(handle.clone(), binary, data_dir).await {
+                        match host::HostClient::spawn(handle.clone(), binary, sidecar_dir).await {
                             Ok(client) => {
                                 let state = handle.state::<host::HostState>();
                                 *state.0.lock().await = Some(client);

@@ -897,6 +897,17 @@
     color var(--motion-duration-fast) var(--motion-ease-out);
 }
 
+/* The work-panel toggle is the one control in this group that floats over live
+   content — the panel header's tab strip, the conversation topbar, the
+   transcript — instead of sitting inside a toolbar row. A transparent seat lets
+   that text read straight through the glyph, so this control (and only this one)
+   paints the surface it hangs over. The seat is a variable so the rule can be
+   placed before the shared hover wash and still let hover repaint it. */
+.app-work-panel-toggle {
+  --ds-work-panel-toggle-seat: var(--ds-bg-primary);
+  background: var(--ds-work-panel-toggle-seat);
+}
+
 .conversation-topbar .ct-icon-btn:hover:not(:disabled),
 .app-work-panel-toggle:hover:not(:disabled),
 .main-titlebar .title-nav-btn:hover:not(:disabled),
@@ -948,11 +959,13 @@
   app-region: no-drag;
 }
 
-/* The open state is the glyph swap plus the engaged ink — the same transparent
-   seat as every other chrome icon control, so the toggle never floats over the
-   panel header as a raised pill. */
+/* The open state is the glyph swap plus the engaged ink — the same seat as
+   every other chrome icon control, now painted on the dock surface so the panel
+   header's tab strip cannot read through the toggle (see the `.app-work-panel-toggle`
+   seat rule above). */
 .app-work-panel-toggle[aria-pressed="true"] {
   color: var(--ds-text-primary);
+  --ds-work-panel-toggle-seat: var(--ds-bg-dock-raised);
 }
 
 .app-work-panel-toggle-icon {

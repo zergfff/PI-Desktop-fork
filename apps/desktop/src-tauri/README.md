@@ -65,20 +65,19 @@ devtools on the main window.
 |---|---|
 | `app/getVersion`, `app/health`, `app/quit`, `app/systemFonts` | `src/bridge.rs` |
 | `window/control` (`getState`/`minimize`/`toggleMaximize`/`close`) | `src/chrome.rs` |
-| `window/setBackgroundColor`, `window/setWorkPanelReservation` | `src/bridge.rs` |
-| `menu/rendererReady`, `updates/getState` | `src/bridge.rs` |
+| `window/setBackgroundColor`, `window/setWorkPanelReservation`, `window/lifecycleDialog/ready` | `src/bridge.rs` |
+| `menu/rendererReady`, `updates/getState`, `tray/setSessionPreferences`, `notification/setViewingSession` | `src/bridge.rs` |
+| `plugin/views`, `plugin/themes`, `plugin/session/active`, `modes/catalog`, `composer/commands`, `computer/grant/describe`, `voice/live/status` | `src/bridge.rs` (empty/disabled answers for subsystems this shell does not carry yet) |
+| `app/systemFonts` | `src/fonts.rs` (Windows font registry) |
+| `sidebar/preferences/get`, `sidebar/preferences/set` | `src/bridge.rs` — same `sidebar-preferences.json` the Electron build writes, atomic write + validation |
 | `window/event/maximized`, `window/event/fullscreen` | `on_window_event` in `src/main.rs` |
 | `session/*`, `settings/*`, `projects.list`, `workspace.get`, `providers.list(Models)`, `plugins.list`, `plans.pending`, `notification.list`, `search.sessions` | host-core JSON-RPC passthrough |
 | `hostStatus`, `session/event/changed`, `plans/event/changed`, `notification/event/changed`, `todos/event/changed` | host push → `pi-event` (`EVENT_ROUTES`) |
 
-Everything else still lives in the Electron main process and answers with
-`code: "UNSUPPORTED"` and the message `PI_IPC_UNIMPLEMENTED: <channel> is still
-served by the Electron main process` — visible in the UI and countable in the
-log, never a silent `undefined`. At boot that is currently 11 channels:
-`composer/commands`, `modes/catalog`, `plugin/views`, `plugin/themes`,
-`plugin/session/active`, `sidebar/preferences/get`, `tray/setSessionPreferences`,
-`voice/live/status`, `computer/grant/describe`, `window/lifecycleDialog/ready`,
-`notification/setViewingSession`.
+Every channel the renderer calls during boot is now served: a fresh launch logs
+no `PI_IPC_UNIMPLEMENTED`. Anything the renderer reaches later that is not in
+this table still answers `code: "UNSUPPORTED"` with the channel in the message —
+visible in the UI and countable in the log, never a silent `undefined`.
 
 Errors keep the renderer's `AppError` contract (`packages/shared/src/errors.ts`):
 host failures carry host-core's own token (`NOT_FOUND`, `PROTOCOL_MISMATCH`,
@@ -87,6 +86,9 @@ sidecar reports `HOST_UNAVAILABLE`.
 
 ## Known gaps in this shell
 
+* The empty answers above are honest placeholders, not implementations: there is
+  no plugin runtime (views/themes), no modes store, no slash-command catalog, no
+  live-voice, no computer-use grants.
 * `getDroppedFilePath` returns `null`: Tauri's native drag-drop is disabled so
   the renderer's HTML5 drop handling keeps working, and the webview cannot map a
   dropped `File` back to a path. Needs a drag-drop bridge before file-drop

@@ -17,10 +17,12 @@
 
 use serde::Serialize;
 use serde_json::{json, Value};
+use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Manager, State};
 
 use crate::chrome;
-use crate::host::{EmitEvent, HostError, HostState};
+use crate::fonts;
+use crate::host::{EmitEvent, HostError, HostState, Paths};
 
 /// Mirrors `AppError` in packages/shared/src/errors.ts, which is exactly what
 /// the renderer's `invoke()` wrapper reads (`api.ts:373`). Tauri serialises the
@@ -65,7 +67,7 @@ impl From<HostError> for AppError {
 
 /// `process.platform` spelling, not `std::env::consts::OS`: the renderer
 /// compares against "win32"/"darwin" (src/main.tsx:30, WindowControls.tsx:18).
-const fn node_platform() -> &'static str {
+pub const fn node_platform() -> &'static str {
     if cfg!(windows) {
         "win32"
     } else if cfg!(target_os = "macos") {
@@ -153,10 +155,9 @@ pub async fn pi_invoke(
             app.exit(0);
             Ok(Value::Null)
         }
-        // Installed font families; the Electron build shells out to DirectWrite
-        // through a native helper. Empty is honest: Settings falls back to the
-        // bundled list instead of offering font names this shell cannot apply.
-        "pi-desktop/app/systemFonts" => Ok(json!([])),
+        // Installed font families, read from the Windows font key (Electron used
+        // a native helper for the same list).
+        "pi-desktop/app/systemFonts" => Ok(json!(fonts::installed_font_families())),
         "pi-desktop/window/control" => {
             let action = first
                 .get("action")
@@ -190,10 +191,17 @@ pub async fn pi_invoke(
             Ok(Value::Null)
         }
         // Electron grew/shrunk the native window so the docked panel would not
-        // overlap the conversation. The Tauri window keeps its size and the
-        // renderer's own in-flow panel covers the same ground, so the
-        // reservation is acknowledged without a native resize.
-        "pi-desktop/window/setWorkPanelReservation" => Ok(Value::Null),
+        // overlap the conversation. The Tauri window keeps its size — the dock is
+        // in-flow, not an overlay — so the request is echoed back with a zero
+        // reservation and the renderer keeps its own budget arithmetic.
+        "pi-desktop/window/setWorkPanelReservation" => {
+            let requested = first
+                .get("width")
+                .and_then(|v| v.as_f64())
+                .unwrap_or(0.0)
+                .round() as i64;
+            Ok(json!({ "requested": requested, "reserved": 0 }))
+        }
         // No native application menu is ported yet; acknowledging readiness
         // keeps the shell from treating the missing menu as a failed boot.
         "pi-desktop/menu/rendererReady" => Ok(json!(true)),
@@ -205,6 +213,49 @@ pub async fn pi_invoke(
             "status": "idle",
             "currentVersion": app.package_info().version.to_string(),
         })),
+        // ---- remaining shell-level channels ---------------------------------
+        // Each of these replaces an Electron handler that owned a subsystem this
+        // shell does not carry yet. They answer with the empties the renderer
+        // already handles, so a boot is clean and the gap is documented instead
+        // of surfacing as a red toast on every launch.
+        "pi-desktop/window/lifecycleDialog/ready" => Ok(json!({ "ready": true })),
+        "pi-desktop/tray/setSessionPreferences" => Ok(json!({ "ok": true })),
+        "pi-desktop/notification/setViewingSession" => Ok(json!({ "ok": true })),
+        "pi-desktop/plugin/session/active" => Ok(json!({ "ok": true })),
+        // No plugin runtime in this shell yet: no themes, no views.
+        "pi-desktop/plugin/themes" => Ok(json!([])),
+        "pi-desktop/plugin/views" => Ok(json!([])),
+        "pi-desktop/computer/grant/describe" => Ok(json!({ "grant": null })),
+        // Voice is not ported: report a disabled catalog rather than failing, so
+        // `start()` rejects with LIVE_DISABLED instead of a transport error.
+        "pi-desktop/voice/live/status" => Ok(json!({
+            "enabled": false,
+            "settingsRevision": 0,
+            "bindings": [],
+            "call": null,
+        })),
+        // Modes are Markdown files under <data>/modes; the shell serves the
+        // empty catalog until that store lands.
+        "pi-desktop/modes/catalog" => {
+            let paths = app.state::<Paths>();
+            Ok(json!({
+                "modes": [],
+                "diagnostics": [],
+                "directory": paths.0.join("modes").to_string_lossy(),
+            }))
+        }
+        // Composer slash-commands merge plugins, skills, MCP and templates — all
+        // Electron/Node surface. An empty catalog keeps the composer usable.
+        "pi-desktop/composer/commands" => Ok(json!({ "commands": [] })),
+        "pi-desktop/sidebar/preferences/get" => {
+            let paths = app.state::<Paths>();
+            read_sidebar_preferences(&paths.0)
+        }
+        "pi-desktop/sidebar/preferences/set" => {
+            let paths = app.state::<Paths>();
+            write_sidebar_preferences(&paths.0, &first)?;
+            Ok(Value::Null)
+        }
         other => {
             if let Some(method) = passthrough_method(other) {
                 let client = state
@@ -227,6 +278,80 @@ pub async fn pi_invoke(
 /// Push a shell-originated event to the renderer (window state, menu commands).
 pub fn emit(app: &AppHandle, channel: &str, args: Vec<Value>) {
     let _ = app.emit_event(json!({ "channel": channel, "args": args }));
+}
+
+/// Same file `electron/main/sidebar-preferences.ts` writes, in the shared data
+/// directory, so switching between the Electron build and this shell keeps the
+/// sidebar's open projects and per-item metadata.
+const SIDEBAR_PREFERENCES_FILE: &str = "sidebar-preferences.json";
+const SIDEBAR_PREFERENCES_MAX_BYTES: usize = 2 * 1024 * 1024;
+
+/// A missing backup is `null`, not an error — the renderer treats null as "use
+/// my defaults". A malformed one is an error: silently replacing it would throw
+/// away the user's only copy.
+fn read_sidebar_preferences(data_dir: &Path) -> Result<Value, AppError> {
+    let path = data_dir.join(SIDEBAR_PREFERENCES_FILE);
+    match std::fs::read_to_string(&path) {
+        Ok(raw) => {
+            let value: Value = serde_json::from_str(&raw)
+                .map_err(|error| AppError::new("INTERNAL", format!("sidebar preferences damaged: {error}")))?;
+            validate_sidebar_preferences(&value)?;
+            Ok(value)
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(Value::Null),
+        Err(error) => Err(AppError::new(
+            "INTERNAL",
+            format!("cannot read sidebar preferences: {error}"),
+        )),
+    }
+}
+
+fn validate_sidebar_preferences(value: &Value) -> Result<(), AppError> {
+    let record = |item: Option<&Value>| matches!(item, Some(Value::Object(_)));
+    let valid = value.is_object()
+        && value
+            .get("openProjectPaths")
+            .map(|paths| matches!(paths, Value::Array(_)))
+            .unwrap_or(false)
+        && record(value.get("sessionMeta"))
+        && record(value.get("projectMeta"))
+        && record(value.get("sessionView"));
+    if valid {
+        Ok(())
+    } else {
+        Err(AppError::new("INVALID_ARGUMENT", "invalid sidebar preferences"))
+    }
+}
+
+/// Write-then-rename so a crash mid-write cannot truncate the existing backup,
+/// mirroring the atomic path in `sidebar-preferences.ts`.
+fn write_sidebar_preferences(data_dir: &Path, value: &Value) -> Result<(), AppError> {
+    validate_sidebar_preferences(value)?;
+    let json = serde_json::to_string(value)
+        .map_err(|error| AppError::new("INVALID_ARGUMENT", error.to_string()))?;
+    if json.len() > SIDEBAR_PREFERENCES_MAX_BYTES {
+        return Err(AppError::new(
+            "INVALID_ARGUMENT",
+            "sidebar preferences exceed the size limit",
+        ));
+    }
+    std::fs::create_dir_all(data_dir)
+        .map_err(|error| AppError::new("INTERNAL", format!("cannot create data dir: {error}")))?;
+    let final_path = data_dir.join(SIDEBAR_PREFERENCES_FILE);
+    let temp_path: PathBuf = data_dir.join(format!(
+        ".sidebar-{}.tmp",
+        std::process::id() as u64 * 1_000_000
+            + std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|since| since.subsec_nanos() as u64)
+                .unwrap_or_default()
+    ));
+    std::fs::write(&temp_path, json)
+        .map_err(|error| AppError::new("INTERNAL", format!("cannot write sidebar preferences: {error}")))?;
+    std::fs::rename(&temp_path, &final_path).map_err(|error| {
+        let _ = std::fs::remove_file(&temp_path);
+        AppError::new("INTERNAL", format!("cannot commit sidebar preferences: {error}"))
+    })
 }
 
 /// Host-core speaks JSON-RPC method names; the renderer subscribes to protocol

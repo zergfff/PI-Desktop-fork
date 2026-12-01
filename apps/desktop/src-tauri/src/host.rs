@@ -270,6 +270,11 @@ impl HostClient {
 #[derive(Default)]
 pub struct HostState(pub Mutex<Option<Arc<HostClient>>>);
 
+/// The data directory the sidecar and the shell share (`PI_DESKTOP_DATA_DIR`),
+/// so shell-owned files such as `sidebar-preferences.json` land beside the ones
+/// the Electron build writes and survive switching between the two.
+pub struct Paths(pub PathBuf);
+
 impl HostState {
     pub async fn client(&self) -> Result<Arc<HostClient>, String> {
         self.0

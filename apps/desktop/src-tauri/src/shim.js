@@ -23,7 +23,13 @@
 
   const EVENT_STREAM = "pi-event";
 
+  // Injected by the shell as `window.__PI_PLATFORM__` before this script runs
+  // (main.rs), which is also the value the preload used to pass through
+  // `process.platform`. The user-agent path is only a fallback: WebView2 UAs are
+  // rewritten by sites and extensions and would misreport the chrome layout.
   const platform = (() => {
+    const injected = typeof window.__PI_PLATFORM__ === "string" ? window.__PI_PLATFORM__ : "";
+    if (injected) return injected;
     const ua = navigator.userAgent || "";
     if (/Windows/i.test(ua)) return "win32";
     if (/Macintosh|Mac OS X/i.test(ua)) return "darwin";
