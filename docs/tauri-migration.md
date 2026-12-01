@@ -161,6 +161,8 @@ find apps/desktop/src \( -name '*.ts' -o -name '*.tsx' -o -name '*.css' \) | xar
 7. **无托盘、无通知、无更新、无资源打包**（`bundle.resources: []`），`docs/tauri-migration.md` 在 `main.rs` 的文档注释里被引用但**文件不存在**。
 8. **`tauri.conf.json` 的 `version: "0.24.0"` 与 `apps/desktop/package.json` 的 `0.24.0-fork.49` 不一致**：`appGetVersion` 会报错误的版本号（§4.9）。
 
+> **更新（commit `3f5b0ec`）**：上面 8 条里 1/2/3/4/5/8 已在代码中关闭——`AppError{code,message,details,retriable}` 透传 host 令牌、显式 CSP、平台由主进程注入常量、`app/getVersion.platform` 改为 `win32`/`darwin`/`linux`、`systemFonts` 读 Windows 字体注册表、版本对齐 `0.24.0-fork.49`。第 6 条（host 路由覆盖）额外补到 17 条直连 + 10 个壳内实现，启动期已无 `PI_IPC_UNIMPLEMENTED`；第 7 条（托盘/通知/更新/资源打包）仍是 P4 的活。
+
 ### 1.8 404 个 IPC 通道的实测分布
 
 统计来源：`packages/shared/src/protocol.ts`（`IPC.invoke` 起于 :71，`IPC.event` 起于 :513，`IPC_WHITELIST` 在 :591 由两者 `Object.values` 合并）。
