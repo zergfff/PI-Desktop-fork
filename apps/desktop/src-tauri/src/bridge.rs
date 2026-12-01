@@ -23,6 +23,9 @@ use tauri::{AppHandle, Manager, State};
 use crate::chrome;
 use crate::fonts;
 use crate::host::{EmitEvent, HostError, HostState, Paths};
+use crate::notify;
+use crate::shell;
+use crate::updates;
 
 /// Mirrors `AppError` in packages/shared/src/errors.ts, which is exactly what
 /// the renderer's `invoke()` wrapper reads (`api.ts:373`). Tauri serialises the
@@ -169,10 +172,54 @@ pub async fn pi_invoke(
                 .ok_or_else(|| AppError::new("INTERNAL", "main window missing"))?;
             chrome::control(&window, &action).map_err(|error| AppError::new("INTERNAL", error))
         }
-        "pi-desktop/window/closeBehavior/get" => Ok(json!({
-            "behavior": "quit",
-            "supported": true,
-        })),
+        "pi-desktop/window/closeBehavior/get" => {
+            let paths = app.state::<Paths>();
+            Ok(json!({
+                "behavior": shell::read_close_behavior(&paths.0),
+                "supported": true,
+            }))
+        }
+        "pi-desktop/window/closeBehavior/set" => {
+            let paths = app.state::<Paths>();
+            let behavior = first
+                .get("behavior")
+                .and_then(|v| v.as_str())
+                .unwrap_or_default();
+            shell::write_close_behavior(&paths.0, behavior)
+                .map_err(|error| AppError::new("INVALID_ARGUMENT", error))?;
+            Ok(json!({ "behavior": behavior }))
+        }
+        // The renderer draws the quit/close dialog; the answer comes back through
+        // `window/lifecycleDialog/respond` and is matched against the pending id.
+        "pi-desktop/window/lifecycleDialog/respond" => {
+            let request_id = first
+                .get("requestId")
+                .and_then(|v| v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            let choice = first
+                .get("choice")
+                .and_then(|v| v.as_str())
+                .unwrap_or("cancel")
+                .to_string();
+            let known = app
+                .state::<shell::PendingDialogs>()
+                .take(&request_id)
+                .is_some();
+            if !known {
+                return Ok(json!({ "accepted": false }));
+            }
+            match choice.as_str() {
+                "tray" => {
+                    if let Some(window) = app.get_webview_window("main") {
+                        let _ = window.hide();
+                    }
+                }
+                "quit" | "confirm" => app.exit(0),
+                _ => {}
+            }
+            Ok(json!({ "accepted": true }))
+        }
         // The renderer recomputes the window background on every theme change;
         // Electron painted the native window, here the webview's own background
         // colour is the equivalent surface.
@@ -205,14 +252,112 @@ pub async fn pi_invoke(
         // No native application menu is ported yet; acknowledging readiness
         // keeps the shell from treating the missing menu as a failed boot.
         "pi-desktop/menu/rendererReady" => Ok(json!(true)),
-        "pi-desktop/updates/getState" => Ok(json!({
-            "mode": "manual",
-            "preference": "manual",
-            "defaultPreference": "manual",
-            "automaticSupported": false,
-            "status": "idle",
-            "currentVersion": app.package_info().version.to_string(),
-        })),
+        // Menu-equivalent actions the renderer can invoke directly (zoom, window
+        // state, reload). Electron routed these through `executeNativeMenuAction`
+        // so the maximize/fullscreen interlock lived in one place.
+        "pi-desktop/menu/nativeAction" => {
+            let action = first
+                .get("action")
+                .and_then(|v| v.as_str())
+                .unwrap_or_default()
+                .to_string();
+            let window = app
+                .get_webview_window("main")
+                .ok_or_else(|| AppError::new("INTERNAL", "main window missing"))?;
+            let mut maximized = window.is_maximized().unwrap_or(false);
+            let mut full_screen = window.is_fullscreen().unwrap_or(false);
+            match action.as_str() {
+                "minimize" => window.minimize().map_err(|e| AppError::new("INTERNAL", e.to_string()))?,
+                "toggleMaximize" => {
+                    if maximized {
+                        let _ = window.unmaximize();
+                    } else {
+                        let _ = window.maximize();
+                    }
+                    maximized = window.is_maximized().unwrap_or(false);
+                }
+                "toggleFullScreen" => {
+                    let _ = window.set_fullscreen(!full_screen);
+                    full_screen = window.is_fullscreen().unwrap_or(false);
+                }
+                "close" => {
+                    let _ = window.close();
+                }
+                "zoomIn" => zoom_by(&app, &window, 0.1)?,
+                "zoomOut" => zoom_by(&app, &window, -0.1)?,
+                "resetZoom" => window.set_zoom(1.0).map_err(|e| AppError::new("INTERNAL", e.to_string()))?,
+                "reload" => window.reload().map_err(|e| AppError::new("INTERNAL", e.to_string()))?,
+                "restoreMainWindow" | "toggleMainWindow" => {
+                    let _ = window.show();
+                    let _ = window.unminimize();
+                    let _ = window.set_focus();
+                }
+                // Clipboard/undo need the focused webview's input pipeline; the
+                // renderer's own handlers already cover them.
+                "undo" | "redo" | "cut" | "copy" | "paste" | "selectAll" => {}
+                other => {
+                    return Err(AppError::new(
+                        "UNSUPPORTED",
+                        format!("unsupported native menu action: {other}"),
+                    ))
+                }
+            }
+            Ok(json!({ "maximized": maximized, "fullScreen": full_screen }))
+        }
+        "pi-desktop/updates/getState" => {
+            let cached = app.state::<updates::Cache>().0.lock().await.clone();
+            if cached.is_null() {
+                let paths = app.state::<Paths>();
+                Ok(build_update_state(&app, &paths.0, "idle", None, None))
+            } else {
+                Ok(cached)
+            }
+        }
+        "pi-desktop/updates/check" => {
+            let current = app.package_info().version.to_string();
+            let paths = app.state::<Paths>();
+            let data_dir = paths.0.clone();
+            let next = match updates::latest(&current).await {
+                Ok(Some(release)) => {
+                    build_update_state(&app, &data_dir, "available", Some(&release), None)
+                }
+                Ok(None) => build_update_state(&app, &data_dir, "up-to-date", None, None),
+                Err(error) => build_update_state(&app, &data_dir, "error", None, Some(error)),
+            };
+            *app.state::<updates::Cache>().0.lock().await = next.clone();
+            emit(&app, "pi-desktop/updates/event/state", vec![next.clone()]);
+            Ok(next)
+        }
+        // Installing needs an artefact the Tauri bundle signs itself; until then
+        // the honest answer is "open the releases page", not a fake progress bar.
+        "pi-desktop/updates/download" | "pi-desktop/updates/install" => {
+            let paths = app.state::<Paths>();
+            let state = build_update_state(
+                &app,
+                &paths.0,
+                "available",
+                None,
+                Some("in-app install is not enabled in this build; open the releases page".to_string()),
+            );
+            *app.state::<updates::Cache>().0.lock().await = state.clone();
+            Ok(state)
+        }
+        "pi-desktop/updates/openReleases" => {
+            tauri_plugin_opener::open_url(updates::RELEASES_PAGE, None::<&str>)
+                .map_err(|error| AppError::new("INTERNAL", error.to_string()))?;
+            Ok(Value::Null)
+        }
+        "pi-desktop/updates/dismiss" => {
+            let paths = app.state::<Paths>();
+            let version = first
+                .get("version")
+                .and_then(|v| v.as_str())
+                .map(str::to_string);
+            shell::write_dismissed_update(&paths.0, version.as_deref())
+                .map_err(|error| AppError::new("INTERNAL", error))?;
+            let cached = app.state::<updates::Cache>().0.lock().await.clone();
+            Ok(cached)
+        }
         // ---- remaining shell-level channels ---------------------------------
         // Each of these replaces an Electron handler that owned a subsystem this
         // shell does not carry yet. They answer with the empties the renderer
@@ -220,7 +365,42 @@ pub async fn pi_invoke(
         // of surfacing as a red toast on every launch.
         "pi-desktop/window/lifecycleDialog/ready" => Ok(json!({ "ready": true })),
         "pi-desktop/tray/setSessionPreferences" => Ok(json!({ "ok": true })),
-        "pi-desktop/notification/setViewingSession" => Ok(json!({ "ok": true })),
+        "pi-desktop/notification/setViewingSession" => {
+            let session_id = first
+                .get("sessionId")
+                .and_then(|v| v.as_str())
+                .map(str::to_string);
+            if let Ok(mut viewing) = app.state::<notify::ViewingSession>().0.lock() {
+                *viewing = session_id;
+            }
+            Ok(json!({ "ok": true }))
+        }
+        "pi-desktop/notification/showNative" => {
+            let id = first.get("id").and_then(|v| v.as_str()).unwrap_or("");
+            let session_id = first.get("sessionId").and_then(|v| v.as_str()).unwrap_or("");
+            let title = first.get("title").and_then(|v| v.as_str()).unwrap_or("").trim();
+            let body = first.get("body").and_then(|v| v.as_str()).unwrap_or("").trim();
+            if id.is_empty() || session_id.is_empty() || title.is_empty() {
+                return Ok(json!({ "shown": false }));
+            }
+            // Nothing to announce about the session already on screen.
+            let viewing = app
+                .state::<notify::ViewingSession>()
+                .0
+                .lock()
+                .map(|viewing| viewing.clone())
+                .unwrap_or(None);
+            if viewing.as_deref() == Some(session_id) {
+                return Ok(json!({ "shown": false }));
+            }
+            match notify::show(&app, title, body) {
+                Ok(()) => Ok(json!({ "shown": true })),
+                Err(error) => {
+                    eprintln!("[pi-shell] native notification failed: {error}");
+                    Ok(json!({ "shown": false }))
+                }
+            }
+        }
         "pi-desktop/plugin/session/active" => Ok(json!({ "ok": true })),
         // No plugin runtime in this shell yet: no themes, no views.
         "pi-desktop/plugin/themes" => Ok(json!([])),
@@ -278,6 +458,56 @@ pub async fn pi_invoke(
 /// Push a shell-originated event to the renderer (window state, menu commands).
 pub fn emit(app: &AppHandle, channel: &str, args: Vec<Value>) {
     let _ = app.emit_event(json!({ "channel": channel, "args": args }));
+}
+
+/// Tauri can set a webview zoom factor but not read it back, so the shell keeps
+/// the level it last applied and clamps it to the 0.3–3.0 range Electron's zoom
+/// menu used.
+fn zoom_by(app: &AppHandle, window: &tauri::WebviewWindow, delta: f32) -> Result<(), AppError> {
+    let state = app.state::<shell::ZoomLevel>();
+    let mut level = state
+        .0
+        .lock()
+        .map_err(|_| AppError::new("INTERNAL", "zoom state poisoned"))?;
+    let current = if *level <= 0.0 { 1.0 } else { *level };
+    let next = (current + delta).clamp(0.3, 3.0);
+    window
+        .set_zoom(next as f64)
+        .map_err(|error| AppError::new("INTERNAL", error.to_string()))?;
+    *level = next;
+    Ok(())
+}
+
+/// `UpdateState` (packages/shared/src/types/platform.ts:57). The shell only
+/// offers manual delivery: it can detect a release and open the releases page,
+/// not install one, so `mode` is always "manual" and `automaticSupported` false.
+fn build_update_state(
+    app: &AppHandle,
+    data_dir: &Path,
+    status: &str,
+    release: Option<&updates::Release>,
+    error: Option<String>,
+) -> Value {
+    let dismissed = shell::read_dismissed_update(data_dir);
+    let mut state = json!({
+        "mode": "manual",
+        "preference": "manual",
+        "defaultPreference": "manual",
+        "automaticSupported": false,
+        "status": status,
+        "currentVersion": app.package_info().version.to_string(),
+    });
+    if let Some(release) = release {
+        state["availableVersion"] = json!(release.version);
+        state["manualReminder"] = json!(dismissed.as_deref() != Some(release.version.as_str()));
+        if let Some(notes) = &release.notes {
+            state["releaseNotes"] = json!(notes);
+        }
+    }
+    if let Some(error) = error {
+        state["error"] = json!(error);
+    }
+    state
 }
 
 /// Same file `electron/main/sidebar-preferences.ts` writes, in the shared data

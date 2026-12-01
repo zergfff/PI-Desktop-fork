@@ -84,17 +84,35 @@ host failures carry host-core's own token (`NOT_FOUND`, `PROTOCOL_MISMATCH`,
 `HOST_OVERLOADED`), timeouts report `TIMEOUT` with `retriable: true`, and a dead
 sidecar reports `HOST_UNAVAILABLE`.
 
+## System integration
+
+| Surface | Implementation | Verified by |
+|---|---|---|
+| Tray icon + menu (show/hide, new task, search, settings, update check, quit) | `src/tray.rs` | `PI_SHELL_SMOKE=1` logs `[smoke] tray: registered` |
+| Close behaviour `ask` / `tray` / `quit`, persisted in the Electron build's `close-behavior.json` | `src/shell.rs` + `on_window_event` + `window/closeBehavior/*` | WM_CLOSE with `"tray"` → window hidden, process and sidecar alive |
+| Renderer-drawn close/quit dialog (`window/lifecycleDialogRequest` → `respond`) | `src/main.rs` + `window/lifecycleDialog/respond` | — (needs a UI click; request ids are validated so a stale answer is refused) |
+| Native notifications, suppressed for the session on screen | `src/notify.rs` + `notification/showNative` | `PI_SHELL_SMOKE=1` logs `[smoke] notification: shown` |
+| Update detection against the fork's GitHub releases, releases page, dismissal reminder | `src/updates.rs` + `updates/*` | `PI_SHELL_SMOKE=1` logs `[smoke] update check: up to date (0.24.0-fork.49)`; `cargo test` covers version ranking |
+| Menu-equivalent actions (minimize, maximize, fullscreen, zoom ±, reset, reload, restore) | `pi-desktop/menu/nativeAction` | zoom clamps to 0.3–3.0 and is tracked because Tauri has no zoom getter |
+
+In-app **download/install** is deliberately not implemented: it needs a signed
+Tauri bundle and its own `latest.json` feed, which the Electron installer does not
+produce. `updates/download` and `updates/install` return the current state with
+that reason instead of faking progress.
+
 ## Known gaps in this shell
 
-* The empty answers above are honest placeholders, not implementations: there is
-  no plugin runtime (views/themes), no modes store, no slash-command catalog, no
-  live-voice, no computer-use grants.
+These need the Node agent/plugin stack (P3–P5 in `docs/tauri-migration.md`), not
+more shell code — the renderer gets an honest empty answer today:
+
+* no plugin runtime (`plugin/views`, `plugin/themes` return `[]`),
+* no modes store (`modes/catalog` returns an empty catalog; definitions live in
+  `~/.pi/modes` and are loaded by `@pi-desktop/agent-runtime`),
+* no slash-command catalog (`composer/commands` returns an empty list),
+* no live voice (`voice/live/status` reports `enabled: false`) and no
+  computer-use grants (`computer/grant/describe` returns `null`),
 * `getDroppedFilePath` returns `null`: Tauri's native drag-drop is disabled so
   the renderer's HTML5 drop handling keeps working, and the webview cannot map a
-  dropped `File` back to a path. Needs a drag-drop bridge before file-drop
-  features ship.
-* No tray, native menu, notifications, updater, or close-to-tray behaviour.
+  dropped `File` back to a path,
 * `dev` runs against the built `out/renderer`; there is no HMR dev server wiring
   yet (`beforeDevCommand` + `devUrl`).
-
-See `docs/tauri-migration.md` for the phased plan and the per-channel inventory.
